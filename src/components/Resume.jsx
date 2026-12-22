@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { useLanguage } from '../language'
+import ExperienceDialog from './ExperienceDialog'
 import Reveal from './Reveal'
 import { AwardIcon, BriefcaseIcon, GraduationCapIcon } from '../icons'
 
 export default function Resume() {
   const { t, sectionLabel } = useLanguage()
+  const [selected, setSelected] = useState(null)
 
   return (
     <section id="curriculo" className="section">
@@ -32,6 +35,17 @@ export default function Resume() {
                   <strong>{item.role}</strong>
                   <span className="timeline__place">{item.company}</span>
                   <p>{item.description}</p>
+                  {item.details && (
+                    <button
+                      type="button"
+                      className="timeline__more"
+                      aria-haspopup="dialog"
+                      aria-label={`${t.ui.viewDetails}: ${item.role}, ${item.company}`}
+                      onClick={() => setSelected(item)}
+                    >
+                      {t.ui.viewDetails}
+                    </button>
+                  )}
                 </li>
               )
             })}
@@ -71,6 +85,8 @@ export default function Resume() {
           </ol>
         </Reveal>
       </div>
+
+      {selected && <ExperienceDialog item={selected} onClose={() => setSelected(null)} />}
     </section>
   )
 }
