@@ -21,7 +21,7 @@ function buildFormatter(timeZone, locale) {
 
 export default function useClock(timeZone, locale) {
   const formatter = useMemo(() => buildFormatter(timeZone, locale), [timeZone, locale])
-  const [time, setTime] = useState(() => formatter.format(new Date()))
+  const [time, setTime] = useState('--:--:--')
 
   useEffect(() => {
     setTime(formatter.format(new Date()))

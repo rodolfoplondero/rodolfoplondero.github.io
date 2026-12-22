@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import useTheme from '../hooks/useTheme'
+import useMounted from '../hooks/useMounted'
 import useClock from '../hooks/useClock'
 import useActiveSection from '../hooks/useActiveSection'
 import { profile } from '../data'
@@ -12,6 +13,7 @@ export default function Navbar() {
   const links = t.sections
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const mounted = useMounted()
   const [theme, toggleTheme] = useTheme()
   const clock = useClock(profile.timezone, language)
   const active = useActiveSection(links)
@@ -39,7 +41,7 @@ export default function Navbar() {
           <a
             href="#top"
             className="navbar__brand-id"
-            data-hover={formatUptime(profile.rpaSince)}
+            data-hover={mounted ? formatUptime(profile.rpaSince) : ''}
             onClick={(e) => handleNavClick(e, '#top')}
           >
             RL-01
@@ -61,18 +63,24 @@ export default function Navbar() {
         </nav>
 
         <div className="lang-switch" role="group" aria-label={t.ui.language}>
-          {LANGUAGES.map(({ code, label, name }) => (
-            <button
+          {LANGUAGES.map(({ code, label, name, path }) => (
+            <a
               key={code}
-              type="button"
+              href={path}
               lang={code}
+              hrefLang={code}
               title={name}
               aria-label={name}
-              aria-pressed={language === code}
-              onClick={() => setLanguage(code)}
+              aria-current={language === code ? 'true' : undefined}
+              onClick={(event) => {
+                // Leave "open in a new tab" and similar to the browser.
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                setLanguage(code)
+              }}
             >
               {label}
-            </button>
+            </a>
           ))}
         </div>
 
