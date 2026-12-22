@@ -1,5 +1,5 @@
 // Reads articles/<folder>/<language>.md. Used by the build and the dev server.
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { readFile, readdir } from 'node:fs/promises'
 import hljs from 'highlight.js/lib/common'
 import vbnet from 'highlight.js/lib/languages/vbnet'
@@ -25,9 +25,32 @@ const slugify = (text) =>
 
 const isRelative = (href) => !/^([a-z]+:|\/|#)/i.test(href)
 
+const escapeAttribute = (text) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+// ![alt](file "caption") alone in a paragraph. An SVG goes into the page itself,
+// so its colors can use the theme's variables; any other image is linked.
+function figure({ href, title, text }, folder) {
+  const alt = escapeAttribute(text)
+  let media = `<img src="${href}" alt="${alt}" loading="lazy">`
+  if (isRelative(href)) {
+    media = href.endsWith('.svg')
+      ? readFileSync(`${ARTICLES_DIR}/${folder}/${href}`, 'utf8')
+          .trim()
+          .replace('<svg ', () => `<svg role="img" aria-label="${alt}" `)
+      : `<img src="/articles/${folder}/${href}" alt="${alt}" loading="lazy">`
+  }
+  const caption = title ? `<figcaption>${escapeAttribute(title)}</figcaption>` : ''
+  return `<figure>${media}${caption}</figure>\n`
+}
+
 function toHtml(markdown, folder) {
   const marked = new Marked({
     renderer: {
+      paragraph({ tokens }) {
+        if (tokens.length === 1 && tokens[0].type === 'image') return figure(tokens[0], folder)
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`
+      },
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens)
         const id = slugify(text.replace(/<[^>]+>/g, ''))
@@ -41,12 +64,6 @@ function toHtml(markdown, folder) {
         // Focusable, so a wide block can be scrolled with the keyboard.
         return `<pre tabindex="0"><code>${html}</code></pre>\n`
       },
-    },
-    walkTokens(token) {
-      // Images sit beside the Markdown file and are published under /articles/.
-      if (token.type === 'image' && isRelative(token.href)) {
-        token.href = `/articles/${folder}/${token.href}`
-      }
     },
   })
   return marked.parse(markdown)

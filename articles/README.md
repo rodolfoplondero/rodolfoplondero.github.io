@@ -27,6 +27,20 @@ draft: true
 - Comece as seções do texto em `##`; o título da página já é o `h1`.
 - Blocos de código aceitam a linguagem: `vbnet`, `csharp`, `json`, `xml`, `python`, `sql`...
 
-**Rascunhos:** com `draft: true`, o artigo aparece em `npm run dev` e fica fora
+## Gráficos e fluxos
+
+Salve como `.svg` na pasta do artigo e use sozinho em um parágrafo:
+
+```
+![Descrição para quem não vê a imagem](fluxo.pt-BR.svg "Legenda")
+```
+
+O SVG entra na própria página. Use as cores do tema, com um valor de reserva
+para a prévia no GitHub: `style="fill: var(--color-text, #10151c)"`. Um
+`viewBox` com cerca de 380 de largura mantém o texto legível no celular.
+
+## Rascunhos
+
+Com `draft: true`, o artigo aparece em `npm run dev` e fica fora
 do site publicado. O repositório é público, então o arquivo ainda pode ser lido
 no GitHub. Para publicar, apague a linha `draft` e faça o merge em `master`.
