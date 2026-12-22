@@ -36,6 +36,8 @@ export default {
     education: 'Formação',
     certifications: 'Certificações',
     active: 'ativo',
+    viewDetails: 'Ver detalhes',
+    close: 'Fechar',
     contactLead: 'Vamos conversar? Fico à disposição por email ou redes sociais.',
     rights: 'Todos os direitos reservados.',
   },
@@ -148,6 +150,13 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       current: true,
       description:
         'Desenvolvimento de automações corporativas com arquitetura UiPath e integrações via API.',
+      context: 'Remoto · Consultoria de automação (setor financeiro dos EUA)',
+      details: [
+        'Desenvolvo automações em REFramework para cooperativas de crédito (credit unions) dos EUA nos sistemas Origence e Symitar. Trabalho direto com as áreas de crédito, finanças e TI no levantamento de requisitos, na escrita de PDD/SDD e nos planos de teste.',
+        'Construo fluxos de processamento de documentos e conciliação financeira com UiPath Agent Builder, Document Understanding e checagens via LLM, mantendo trilha de auditoria e regras claras para envio de exceções à revisão humana.',
+        'Defino padrões técnicos e governança de engenharia para o time (arquitetura em camadas, códigos de erro controlados por configuração, convenções de logging, análise estática e CI/CD), estendendo o modelo para um CoE que cobre UiPath, Power Apps, Power Automate e Copilot Studio.',
+        'Uso Claude Code e GitHub Copilot na rotina de desenvolvimento, configurando servidores MCP, tools e skills reutilizáveis para gerar código dentro dos padrões do projeto e agilizar revisões técnicas.',
+      ],
     },
     {
       role: 'ITS Analyst (RPA / Automation Engineer)',
@@ -155,6 +164,13 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       period: 'Jun 2023 — Abr 2026',
       description:
         'Suporte e evolução de um portfólio de 200+ automações em produção, com soluções UiPath (REFramework) sobre .NET, integrações via API (SAP, SharePoint, SuccessFactors, Microsoft 365) e code review no time de automação.',
+      context: 'Remoto (Global)',
+      details: [
+        'Construí e coloquei em produção mais de 20 automações UiPath para áreas globais de finanças, supply chain e corporativo, integrando processos com SAP e REST APIs.',
+        'Atuei no suporte L2/L3 de um portfólio global com mais de 200 automações, cuidando de incidentes, análise de causa raiz, integridade de dados e manutenção de SLAs.',
+        'Conduzi code reviews e mentorei mais de 5 desenvolvedores júnior em REFramework, modularização e tratamento de exceções.',
+        'Trabalhei diariamente em inglês com stakeholders de diferentes países no levantamento de requisitos, desenho técnico, documentação PDD/SDD, testes e entrada em produção.',
+      ],
     },
     {
       role: 'RPA Developer',
@@ -162,6 +178,13 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       period: 'Fev 2022 — Mai 2023',
       description:
         'Liderança de iniciativas de automação ponta a ponta para plataformas corporativas (Salesforce, SAP, ServiceNow, Microsoft 365), com desenvolvimento em UiPath, C#/VB.NET e Python, e suporte a produção em ambientes cloud e on-premises.',
+      context: 'Remoto · Consultoria de automação (Vibra Energia e outros clientes)',
+      details: [
+        'Entreguei projetos UiPath do levantamento de requisitos e documentação PDD/SDD até testes e implantação em produção para clientes corporativos como a Vibra Energia.',
+        'Desenvolvi automações em UiPath, C#, VB.NET e Python integradas a sistemas legados, APIs, bancos de dados e aplicações web.',
+        'Criei bibliotecas compartilhadas de logging, tratamento de exceções, e-mail, Excel e wrappers de API, reutilizadas pelo time em vários projetos.',
+        'Mapeei regras de negócio, exceções e casos de borda junto aos usuários antes do go-live para reduzir falhas em produção.',
+      ],
     },
     {
       role: 'PHP Developer',
