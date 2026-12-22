@@ -5,46 +5,40 @@ date: 2026-12-22
 tags: UiPath, REFramework, Exception handling
 ---
 
-When you throw an exception in REFramework, its type tells the framework whether to try the item again. If you pick the wrong one, the robot either wastes time on retries or gives up on something that would have worked a minute later.
+In REFramework, the type of the exception decides whether the robot tries the item again. To pick the type, imagine running the same item one minute later:
 
-## The one-minute test
+![Flowchart. If the result cannot change, throw a BusinessRuleException: the item is marked as failed and the robot moves on. If it can, leave it as a system exception: the robot restarts and retries up to the limit, then moves on.](flow.en.svg)
 
-I would start with this question: if the robot ran the same item again in one minute, could the result change?
+## Bad data: stop and report it
 
-![Flowchart. If the result cannot change, throw a BusinessRuleException: the item is marked as failed and the robot moves on. If it can, leave it as a system exception: the robot restarts and retries up to the limit, then moves on.](flow.en.svg "What each answer leads to in REFramework")
+![Three panels. An invoice arrives with no number and the robot stops. The robot tries again and the invoice still has no number. A person adds the number and now it can run.](data.en.svg)
 
-In the framework, [anything that isn't a `BusinessRuleException`](https://docs.uipath.com/ixp/automation-cloud/latest/cm-user-guide/uipath-automation-framework) counts as a system exception. If your items come from an Orchestrator queue, the retry also depends on [Auto Retry being turned on for that queue](https://docs.uipath.com/orchestrator/standalone/2025.10/user-guide/business-exception-vs-application-exception).
+Throw a business exception and say what needs fixing:
 
-## When the data is wrong
+```vbnet
+Throw New BusinessRuleException("Invoice number is missing.")
+```
 
-If an invoice arrives without a number, it still won't have one on the second try. That's a business exception, because someone has to fix the data first. Treated as a system exception, the same invoice would use up every retry:
+## App failure: try again
+
+![Three panels. An application freezes and the robot stops. The robot restarts the application and tries again. It works, with no help from anyone.](environment.en.svg)
+
+You don't need to throw anything here. Let the error go up, because [anything that isn't a `BusinessRuleException`](https://docs.uipath.com/ixp/automation-cloud/latest/cm-user-guide/uipath-automation-framework) can be retried. With an Orchestrator queue, [turn Auto Retry on](https://docs.uipath.com/orchestrator/standalone/2025.10/user-guide/business-exception-vs-application-exception) as well.
+
+## What a wrong type costs
 
 ![Bar chart: 1 run as a business exception, 4 runs as a system exception.](runs.en.svg "Runs spent on an invoice with no number, with a limit of 3 retries")
 
-```vbnet
-If String.IsNullOrWhiteSpace(invoiceNumber) Then
-    Throw New BusinessRuleException("Invoice number is missing.")
-End If
-```
+## Don't mix the two
 
-Whoever fixes the data will probably only see the message, so say what's wrong and in which item. With something like "Validation failed", they would have to open the log to find out what to correct.
+![Bad data and a slow application both turn into a BusinessRuleException, and the person who receives them cannot tell which one they can fix.](catch-all.en.svg)
 
-## When the environment fails
-
-Selectors that aren't found, timeouts and applications that close on their own are different, since any of them may work on the next attempt. Let these errors go up to the framework, which already knows how to restart and retry.
-
-## Watch out for the catch-all
-
-It's tempting to catch everything and throw it again as a business exception:
+That's what happens when you catch everything and throw it again as a business exception:
 
 ```vbnet
 Catch ex As Exception
-    Throw New BusinessRuleException(ex.Message)
+    Throw New BusinessRuleException(ex.Message) ' avoid this
 ```
-
-The problem is that a slow application now looks like bad data. REFramework never retries the item, and the business team gets a failure they can't fix.
-
-So if a retry could work, leave it as a system exception. And before you add a new business exception, check that someone will know what to do when it shows up in the report.
 
 ## References
 
