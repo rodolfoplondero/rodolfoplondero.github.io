@@ -1,27 +1,25 @@
-import { skills } from '../data'
+import { useLanguage } from '../language'
 import Reveal from './Reveal'
 import { MonitorIcon, ServerIcon, TerminalIcon } from '../icons'
 
-const categoryIcons = {
-  'RPA & Automação': MonitorIcon,
-  'Linguagens & .NET': TerminalIcon,
-  'Integrações & DevOps': ServerIcon,
-}
+const icons = { monitor: MonitorIcon, terminal: TerminalIcon, server: ServerIcon }
 
 export default function Skills() {
+  const { t, sectionLabel } = useLanguage()
+
   return (
     <section id="skills" className="section">
       <Reveal as="p" className="queue-tag">
-        QUEUE: SKILLS
+        QUEUE: {sectionLabel('skills').toUpperCase()}
       </Reveal>
       <Reveal as="h2" className="section__title">
-        Skills
+        {sectionLabel('skills')}
       </Reveal>
       <div className="skills">
-        {skills.map((group, i) => {
-          const Icon = categoryIcons[group.category] ?? TerminalIcon
+        {t.skills.map((group, i) => {
+          const Icon = icons[group.icon] ?? TerminalIcon
           return (
-            <Reveal key={group.category} className="skills__group" delay={i * 100}>
+            <Reveal key={i} className="skills__group" delay={i * 100}>
               <h3>
                 <Icon className="icon" />
                 {group.category}

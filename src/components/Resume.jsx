@@ -1,31 +1,33 @@
-import { education, experience } from '../data'
+import { useLanguage } from '../language'
 import Reveal from './Reveal'
-import { BriefcaseIcon, GraduationCapIcon } from '../icons'
+import { AwardIcon, BriefcaseIcon, GraduationCapIcon } from '../icons'
 
 export default function Resume() {
+  const { t, sectionLabel } = useLanguage()
+
   return (
     <section id="curriculo" className="section">
       <Reveal as="p" className="queue-tag">
-        QUEUE: CURRÍCULO
+        QUEUE: {sectionLabel('curriculo').toUpperCase()}
       </Reveal>
       <Reveal as="h2" className="section__title">
-        Currículo
+        {sectionLabel('curriculo')}
       </Reveal>
 
       <div className="resume">
         <Reveal as="div" className="resume__column">
           <h3>
             <BriefcaseIcon className="icon" />
-            Experiência
+            {t.ui.experience}
           </h3>
           <ol className="timeline">
-            {experience.map((item) => {
-              const isActive = /atual/i.test(item.period)
+            {t.experience.map((item) => {
+              const isActive = Boolean(item.current)
               return (
                 <li key={`${item.role}-${item.company}`} className={isActive ? 'is-active' : ''}>
                   <span className="timeline__period">
                     {item.period}
-                    {isActive && <span className="status-pill status-pill--run">● ativo</span>}
+                    {isActive && <span className="status-pill status-pill--run">● {t.ui.active}</span>}
                   </span>
                   <strong>{item.role}</strong>
                   <span className="timeline__place">{item.company}</span>
@@ -39,14 +41,31 @@ export default function Resume() {
         <Reveal as="div" className="resume__column" delay={120}>
           <h3>
             <GraduationCapIcon className="icon" />
-            Formação
+            {t.ui.education}
           </h3>
           <ol className="timeline">
-            {education.map((item) => (
+            {t.education.map((item) => (
               <li key={`${item.degree}-${item.institution}`}>
                 <span className="timeline__period">{item.period}</span>
                 <strong>{item.degree}</strong>
                 <span className="timeline__place">{item.institution}</span>
+              </li>
+            ))}
+          </ol>
+
+          <h3 className="resume__subheading">
+            <AwardIcon className="icon" />
+            {t.ui.certifications}
+          </h3>
+          <ol className="timeline">
+            {t.certifications.map((item) => (
+              <li key={item.name}>
+                <strong>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    {item.name}
+                  </a>
+                </strong>
+                <span className="timeline__place">{item.issuer}</span>
               </li>
             ))}
           </ol>

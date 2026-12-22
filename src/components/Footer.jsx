@@ -1,13 +1,15 @@
 import { profile, analytics } from '../data'
+import { useLanguage } from '../language'
 import useViewCount from '../hooks/useViewCount'
 
 export default function Footer() {
+  const { t } = useLanguage()
   const views = useViewCount(analytics.goatCounterCode, analytics.countPath)
 
   return (
     <footer className="footer">
       <p>
-        © {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.
+        © {new Date().getFullYear()} {profile.name}. {t.ui.rights}
       </p>
       {views && (
         <p className="queue-tag queue-tag--views">

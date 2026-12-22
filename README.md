@@ -18,10 +18,15 @@ npm run preview
 
 ## Personalizando o conteúdo
 
-Todo o conteúdo (nome, sobre, skills, projetos, experiência e formação) fica em
-`src/data.js` — edite esse arquivo para colocar suas informações reais.
+O site abre em inglês e tem um seletor EN/PT na barra. Os textos ficam em
+`src/content/en.js` e `src/content/pt-BR.js`; edite os dois, com a mesma
+estrutura. Dados comuns aos dois idiomas (nome, contatos, links) ficam em
+`src/data.js`.
 
-Para o botão "Baixar currículo" funcionar, adicione seu PDF em `public/resume.pdf`.
+Para abrir direto em português, use `https://rodolfoplondero.github.io/?lang=pt-BR`.
+
+Para mostrar o botão de download do currículo, adicione o PDF em
+`public/resume.pdf` e preencha `profile.resumeFile` em `src/data.js`.
 
 O avatar do hero (`src/components/Avatar.jsx`) e as capas dos cards de projeto
 são placeholders com as iniciais/inicial do nome — para usar uma foto ou

@@ -1,0 +1,209 @@
+import { links } from '../data'
+
+export default {
+  meta: {
+    title: 'Rodolfo Londero — Portfolio',
+    description:
+      'Rodolfo Londero — Senior RPA Engineer and UiPath specialist. Personal résumé and portfolio.',
+  },
+
+  role: 'Senior RPA Engineer | UiPath Specialist',
+  tagline:
+    'I design and build end-to-end enterprise automation with UiPath, C#/.NET and API integrations, from architecture to production support.',
+  location: 'Alegrete, Rio Grande do Sul, Brazil',
+
+  // Shared by Navbar (link list + scroll-spy) and ProcessFlow (node list +
+  // scroll-spy) — the ids must match each section's actual <section id="...">.
+  // They are the same in every language so shared links keep working.
+  sections: [
+    { id: 'sobre', href: '#sobre', label: 'About' },
+    { id: 'skills', href: '#skills', label: 'Skills' },
+    { id: 'projetos', href: '#projetos', label: 'Projects' },
+    { id: 'analytics', href: '#analytics', label: 'Analytics' },
+    { id: 'curriculo', href: '#curriculo', label: 'Résumé' },
+    { id: 'contato', href: '#contato', label: 'Contact' },
+  ],
+
+  ui: {
+    aboutTitle: 'About me',
+    viewProjects: 'View projects',
+    downloadResume: 'Download résumé',
+    toggleTheme: 'Toggle light/dark mode',
+    openMenu: 'Open menu',
+    language: 'Language',
+    navProgress: 'Navigation progress through the sections',
+    code: 'Code',
+    confidential: 'Corporate project — details are confidential',
+    experience: 'Experience',
+    education: 'Education',
+    certifications: 'Certifications',
+    active: 'active',
+    contactLead: "Let's talk. You can reach me by email or on social media.",
+    rights: 'All rights reserved.',
+  },
+
+  analytics: {
+    loading: 'Loading GitHub data…',
+    errorBefore: 'The data could not be loaded right now. It is always available on ',
+    errorLink: 'my GitHub profile',
+    lead: 'Data from my GitHub, updated weekly. Hover over the bar to see each language and click to filter the repositories.',
+    repositories: 'repositories',
+    stars: 'stars',
+    followers: 'followers',
+    languages: 'languages',
+    distribution: 'Language distribution',
+    filtered: (count) => `${count} ${count === 1 ? 'repository' : 'repositories'} in`,
+    clear: 'clear filter',
+    total: (count) => `${count} public repositories`,
+    sortBy: 'sort by',
+    sortRecent: 'last update',
+    sortStars: 'stars',
+    sortName: 'name',
+  },
+
+  about: `I'm a Senior RPA Engineer specialized in UiPath, with experience designing, building and
+supporting enterprise-grade automation in complex environments. I focus on robust, scalable
+solutions with UiPath REFramework, extended with API integrations and custom components in C#,
+VB.NET and Python. That reduces the dependence on user interfaces and strengthens critical
+processes in finance, operations, HR and supply chain. I work with reusable libraries and CI/CD
+through Azure DevOps, in agile environments (Scrum/Kanban).`,
+
+  skills: [
+    {
+      icon: 'monitor',
+      category: 'RPA & Automation',
+      items: [
+        'UiPath',
+        'REFramework',
+        'Orchestrator',
+        'Document Understanding',
+        'Agent Builder',
+        'Power Automate',
+      ],
+    },
+    {
+      icon: 'terminal',
+      category: 'Languages & .NET',
+      items: ['C#', 'VB.NET', '.NET', 'Python', 'TypeScript', 'Rust', 'VBA'],
+    },
+    {
+      icon: 'server',
+      category: 'Integrations & DevOps',
+      items: ['SQL', 'REST APIs', 'SAP', 'SharePoint', 'Azure DevOps', 'Git'],
+    },
+    {
+      icon: 'terminal',
+      category: 'AI-Assisted Development',
+      items: ['Claude Code', 'Claude Skills', 'Subagents', 'GitHub Copilot'],
+    },
+  ],
+
+  projects: [
+    {
+      title: 'Financial Automation at Scale',
+      description:
+        'Portfolio of 200+ enterprise automations in production, covering finance, operations, HR and supply chain processes. Built with UiPath REFramework and API integrations to reduce the dependence on user interfaces and increase stability in critical environments.',
+      tags: ['UiPath', 'REFramework', 'SAP', '.NET'],
+    },
+    {
+      title: 'Cross-Platform Automation',
+      description:
+        'End-to-end automation initiatives integrating Salesforce, SAP, ServiceNow and Microsoft 365. Custom components in C#, VB.NET and Python, deployed to cloud and on-premises orchestrators with ongoing production support.',
+      tags: ['UiPath', 'Salesforce', 'C#', 'Python'],
+    },
+    {
+      title: 'Reusable Component Library',
+      description:
+        'Reusable libraries and code review standards for an automation team, reducing rework and standardizing deliveries. CI/CD pipelines in Azure DevOps for versioning and controlled deployment.',
+      tags: ['Azure DevOps', 'Git', 'UiPath', 'Governance'],
+    },
+    {
+      title: 'Open With External Application',
+      description:
+        'VS Code extension for Windows that opens files in any installed application, chosen from a searchable list. Published on the Visual Studio Marketplace and Open VSX.',
+      tags: ['TypeScript', 'VS Code', 'PowerShell'],
+      repo: links.openWithExternal,
+      demo: links.openWithExternalMarketplace,
+      demoLabel: 'Marketplace',
+    },
+    {
+      title: 'cleanr',
+      description:
+        'CLI and desktop app that reclaims disk space from developer caches. It also audits NuGet packages against UiPath project.json files to find stale and unused ones.',
+      tags: ['Rust', 'CLI', 'Windows'],
+      repo: links.cleanr,
+    },
+    {
+      title: 'images-organizer',
+      description:
+        'Desktop app that suggests an order for hundreds of event photos using face recognition, pose and image similarity.',
+      tags: ['Python', 'InsightFace', 'Windows'],
+      repo: links.imagesOrganizer,
+    },
+  ],
+
+  experience: [
+    {
+      role: 'Senior RPA Engineer',
+      company: 'TQA',
+      period: 'Apr 2026 — present',
+      current: true,
+      description: 'Building enterprise automation with UiPath architecture and API integrations.',
+    },
+    {
+      role: 'ITS Analyst (RPA / Automation Engineer)',
+      company: 'Ball Corporation',
+      period: 'Jun 2023 — Apr 2026',
+      description:
+        'Support and evolution of a portfolio of 200+ automations in production, with UiPath (REFramework) solutions on .NET, API integrations (SAP, SharePoint, SuccessFactors, Microsoft 365) and code review within the automation team.',
+    },
+    {
+      role: 'RPA Developer',
+      company: 'Smarthis',
+      period: 'Feb 2022 — May 2023',
+      description:
+        'Led end-to-end automation initiatives for enterprise platforms (Salesforce, SAP, ServiceNow, Microsoft 365), developing in UiPath, C#/VB.NET and Python, with production support in cloud and on-premises environments.',
+    },
+    {
+      role: 'PHP Developer',
+      company: 'Meta IT Services',
+      period: 'Jul 2014 — Sep 2014',
+      description:
+        'Development and maintenance of web applications in PHP and MySQL, with improvements to SAP environments through ABAP, in an agile team (Scrum/Kanban).',
+    },
+    {
+      role: 'Systems Analyst and Developer',
+      company: 'WebSeller',
+      period: 'Mar 2013 — Jun 2014',
+      description:
+        'Development of desktop and web applications with Delphi, PHP, MySQL and PostgreSQL for HR, auction and transport billing systems, including SOAP integrations.',
+    },
+  ],
+
+  education: [
+    {
+      degree: 'M.Sc. in Electrical Engineering',
+      institution: 'Universidade Federal de Santa Maria',
+      period: 'Aug 2019 — Jan 2022',
+    },
+    {
+      degree: "Bachelor's Degree in Electrical Engineering",
+      institution: 'Universidade Federal do Pampa',
+      period: 'Mar 2015 — Aug 2019',
+    },
+    {
+      degree: 'Postgraduate Certificate in Web Application Technologies (Webmaster)',
+      institution: 'Universidade Norte do Paraná',
+      period: '2013 — 2014',
+    },
+    {
+      degree: 'Systems Analysis and Development',
+      institution: 'Instituto Federal Farroupilha',
+      period: '2010 — 2013',
+    },
+  ],
+
+  certifications: [
+    { name: 'UiPath Specialized AI Associate', issuer: 'UiPath', url: links.uipathAiAssociate },
+  ],
+}

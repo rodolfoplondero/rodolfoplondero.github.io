@@ -1,18 +1,21 @@
 import { profile } from '../data'
+import { useLanguage } from '../language'
 import Reveal from './Reveal'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '../icons'
 
 export default function Contact() {
+  const { t, sectionLabel } = useLanguage()
+
   return (
     <section id="contato" className="section">
       <Reveal as="p" className="queue-tag">
-        QUEUE: CONTATO
+        QUEUE: {sectionLabel('contato').toUpperCase()}
       </Reveal>
       <Reveal as="h2" className="section__title">
-        Contato
+        {sectionLabel('contato')}
       </Reveal>
       <Reveal className="contact" delay={100}>
-        <p>Vamos conversar? Fico à disposição por email ou redes sociais.</p>
+        <p>{t.ui.contactLead}</p>
         <div className="contact__links">
           <a className="btn btn--primary" href={`mailto:${profile.email}`}>
             <MailIcon className="icon" />
