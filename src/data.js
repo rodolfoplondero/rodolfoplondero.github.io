@@ -6,9 +6,6 @@ export const profile = {
   email: 'rodolfopl@gmail.com',
   github: 'https://github.com/rodolfoplondero',
   linkedin: 'https://www.linkedin.com/in/rodolfolondero',
-  // Add the PDF to public/ and set this to
-  // `${import.meta.env.BASE_URL}resume.pdf` to show the download button.
-  resumeFile: '',
   bootLine: '$ whoami → Senior RPA Engineer',
   // Start of the RPA career; the "uptime" in the navbar is computed from it.
   rpaSince: '2022-02-01',
@@ -22,7 +19,14 @@ export const analytics = {
   countPath: 'TOTAL',
 }
 
+// Google Docs exports the current version of the document as a PDF, so editing
+// the CV in Drive updates the download. Each document must be shared as
+// "anyone with the link can view", or visitors land on a sign-in page.
+const googleDocPdf = (id) => `https://docs.google.com/document/d/${id}/export?format=pdf`
+
 export const links = {
+  resumeEn: googleDocPdf('11o2geql0G-Dq06Zrv4RPNnkkzz17c9bx1LCzlT9QFpA'),
+  resumePtBr: googleDocPdf('1Z55svNfU6ET_76eOYZnLYevDIr9CB4r8beZldkddcnc'),
   openWithExternal: 'https://github.com/rodolfoplondero/vscode-open-with-external',
   openWithExternalMarketplace:
     'https://marketplace.visualstudio.com/items?itemName=rodolfoplondero.open-with-external',
