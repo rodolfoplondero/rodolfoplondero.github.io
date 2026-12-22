@@ -154,7 +154,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       details: [
         'Desenvolvo automações em REFramework para cooperativas de crédito (credit unions) dos EUA nos sistemas Origence e Symitar. Trabalho direto com as áreas de crédito, finanças e TI no levantamento de requisitos, na escrita de PDD/SDD e nos planos de teste.',
         'Construo fluxos de processamento de documentos e conciliação financeira com UiPath Agent Builder, Document Understanding e checagens via LLM, mantendo trilha de auditoria e regras claras para envio de exceções à revisão humana.',
-        'Defino padrões técnicos e governança de engenharia para o time (arquitetura em camadas, códigos de erro controlados por configuração, convenções de logging, análise estática e CI/CD), estendendo o modelo para um CoE que cobre UiPath, Power Apps, Power Automate e Copilot Studio.',
+        'Contribuo para os padrões técnicos e a governança de engenharia do time (arquitetura em camadas, códigos de erro controlados por configuração, convenções de logging, análise estática e CI/CD), ajudando a estender o modelo para um CoE que cobre UiPath, Power Apps, Power Automate e Copilot Studio.',
         'Uso Claude Code e GitHub Copilot na rotina de desenvolvimento, configurando servidores MCP, tools e skills reutilizáveis para gerar código dentro dos padrões do projeto e agilizar revisões técnicas.',
       ],
     },
@@ -187,6 +187,13 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       ],
     },
     {
+      role: 'Estagiário de Engenharia Elétrica',
+      company: 'HCC Solar Energy',
+      period: 'Fev 2019 — Ago 2019',
+      description:
+        'Automação da geração de propostas comerciais com VBA e Excel e apoio a projetos de sistemas fotovoltaicos.',
+    },
+    {
       role: 'PHP Developer',
       company: 'Meta IT Services',
       period: 'Jul 2014 — Set 2014',
@@ -209,7 +216,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       period: 'Ago 2019 — Jan 2022',
     },
     {
-      degree: 'Bacharelado em Engenharia Elétrica',
+      degree: 'Bacharelado em Engenharia Elétrica (Summa Cum Laude)',
       institution: 'Universidade Federal do Pampa',
       period: 'Mar 2015 — Ago 2019',
     },
@@ -219,7 +226,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       period: '2013 — 2014',
     },
     {
-      degree: 'Análise e Desenvolvimento de Sistemas',
+      degree: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
       institution: 'Instituto Federal Farroupilha',
       period: '2010 — 2013',
     },
