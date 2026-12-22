@@ -43,50 +43,118 @@ function structuredData({ code, path, content }) {
   }
 }
 
-// Everything in <head> that depends on the language. Used only by the build.
-export function renderHead(code) {
-  const language = findLanguage(code)
-  const { meta } = language.content
-  const url = SITE_URL + language.path
+// Everything in <head> that differs between pages. Used only by the build.
+// `alternates` lists the page in each language that has it, itself included.
+function renderHead({ code, path, title, description, type, alternates, data, extra = {} }) {
+  const url = SITE_URL + path
   const image = `${SITE_URL}/og-${code.toLowerCase()}.png`
   const locale = (value) => (value === 'en' ? 'en_US' : value.replace('-', '_'))
+  const fallback = alternates.find((other) => other.code === 'en') ?? alternates[0]
 
   const named = {
-    description: meta.description,
+    description,
     author: profile.name,
     'twitter:card': 'summary_large_image',
-    'twitter:title': meta.title,
-    'twitter:description': meta.description,
+    'twitter:title': title,
+    'twitter:description': description,
     'twitter:image': image,
   }
   const openGraph = {
-    'og:type': 'profile',
+    'og:type': type,
     'og:site_name': profile.name,
-    'og:title': meta.title,
-    'og:description': meta.description,
+    'og:title': title,
+    'og:description': description,
     'og:url': url,
     'og:image': image,
     'og:image:width': '1200',
     'og:image:height': '630',
-    'og:image:alt': meta.title,
+    'og:image:alt': findLanguage(code).content.meta.title,
     'og:locale': locale(code),
+    ...extra,
   }
 
   return [
-    `<title>${escapeHtml(meta.title)}</title>`,
+    `<title>${escapeHtml(title)}</title>`,
     ...Object.entries(named).map(([k, v]) => `<meta name="${k}" content="${escapeHtml(v)}" />`),
     `<link rel="canonical" href="${url}" />`,
-    ...LANGUAGES.map(
+    ...alternates.map(
       (other) => `<link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}" />`,
     ),
-    `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${fallback.path}" />`,
     ...Object.entries(openGraph).map(
       ([k, v]) => `<meta property="${k}" content="${escapeHtml(v)}" />`,
     ),
-    ...LANGUAGES.filter((other) => other.code !== code).map(
-      (other) => `<meta property="og:locale:alternate" content="${locale(other.code)}" />`,
-    ),
+    ...alternates
+      .filter((other) => other.code !== code)
+      .map((other) => `<meta property="og:locale:alternate" content="${locale(other.code)}" />`),
     // "<" is escaped so no text can close the script element.
-    `<script type="application/ld+json">${JSON.stringify(structuredData(language)).replace(/</g, '\\u003c')}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ')
+}
+
+export function renderHomeHead(code) {
+  const language = findLanguage(code)
+  return renderHead({
+    code,
+    path: language.path,
+    ...language.content.meta,
+    type: 'profile',
+    alternates: LANGUAGES,
+    data: structuredData(language),
+  })
+}
+
+export function renderArticlesIndexHead(code, path, alternates) {
+  const { title, description } = findLanguage(code).content.articlesUi
+  return renderHead({
+    code,
+    path,
+    title: `${title} | ${profile.name}`,
+    description,
+    type: 'website',
+    alternates,
+    data: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      url: SITE_URL + path,
+      name: title,
+      description,
+      inLanguage: code,
+      author: { '@id': `${SITE_URL}/#person` },
+    },
+  })
+}
+
+export function renderArticleHead(article, alternates) {
+  const { language: code, path, title, description, date, updated, tags } = article
+  return renderHead({
+    code,
+    path,
+    title: `${title} | ${profile.name}`,
+    description,
+    type: 'article',
+    alternates,
+    extra: {
+      'article:published_time': date,
+      ...(updated && { 'article:modified_time': updated }),
+    },
+    data: {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      mainEntityOfPage: SITE_URL + path,
+      headline: title,
+      description,
+      image: `${SITE_URL}/og-${code.toLowerCase()}.png`,
+      datePublished: date,
+      dateModified: updated ?? date,
+      inLanguage: code,
+      keywords: tags,
+      author: {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: profile.name,
+        url: `${SITE_URL}/`,
+      },
+    },
+  })
 }

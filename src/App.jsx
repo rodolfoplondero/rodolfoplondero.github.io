@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Articles from './components/Articles'
 import Analytics from './components/Analytics'
 import Resume from './components/Resume'
 import Contact from './components/Contact'
@@ -23,6 +24,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <Articles />
         <Analytics />
         <Resume />
         <Contact />

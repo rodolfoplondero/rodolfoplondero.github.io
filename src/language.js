@@ -1,10 +1,28 @@
 import { createContext, useContext } from 'react'
+import articles from 'virtual:articles'
 import en from './content/en'
 import ptBR from './content/pt-BR'
 
+// Until a language has a published article, its home page shows neither the
+// section nor the link to it.
+function withArticles(code, content) {
+  const own = articles.filter((article) => article.language === code)
+  return {
+    ...content,
+    articles: own,
+    sections: content.sections.filter(({ id }) => id !== 'artigos' || own.length > 0),
+  }
+}
+
 export const LANGUAGES = [
-  { code: 'en', label: 'EN', name: 'English', path: '/', content: en },
-  { code: 'pt-BR', label: 'PT', name: 'Português (Brasil)', path: '/pt-br/', content: ptBR },
+  { code: 'en', label: 'EN', name: 'English', path: '/', content: withArticles('en', en) },
+  {
+    code: 'pt-BR',
+    label: 'PT',
+    name: 'Português (Brasil)',
+    path: '/pt-br/',
+    content: withArticles('pt-BR', ptBR),
+  },
 ]
 
 export const LANGUAGE_STORAGE_KEY = 'language'

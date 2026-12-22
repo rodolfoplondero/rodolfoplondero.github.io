@@ -9,6 +9,7 @@
   --color-accent-soft: rgba(201, 123, 18, 0.12);
   --color-on-accent: #ffffff;
   --color-run: #0e9f6e;
+  --color-code-string: #0a7350;
   --color-border: #dde3ea;
   --max-width: 1080px;
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -33,6 +34,7 @@
     --color-accent-soft: rgba(245, 168, 60, 0.14);
     --color-on-accent: #14100a;
     --color-run: #34d399;
+    --color-code-string: #34d399;
     --color-border: #262f3d;
     --crt-line: rgba(255, 255, 255, 0.025);
     --crt-blend: overlay;
@@ -52,6 +54,7 @@
   --color-accent-soft: rgba(245, 168, 60, 0.14);
   --color-on-accent: #14100a;
   --color-run: #34d399;
+  --color-code-string: #34d399;
   --color-border: #262f3d;
   --crt-line: rgba(255, 255, 255, 0.025);
   --crt-blend: overlay;
@@ -70,6 +73,7 @@
   --color-accent-soft: rgba(201, 123, 18, 0.12);
   --color-on-accent: #ffffff;
   --color-run: #0e9f6e;
+  --color-code-string: #0a7350;
   --color-border: #dde3ea;
   --crt-line: rgba(0, 0, 0, 0.035);
   --crt-blend: multiply;
@@ -1162,7 +1166,7 @@ ul, ol {
 }
 
 /* Responsive nav */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .navbar__toggle {
     display: flex;
   }
@@ -1494,4 +1498,199 @@ ul, ol {
   .analytics__repos a {
     transition: none;
   }
+}
+
+/* Articles */
+.article-list {
+  display: grid;
+  gap: 2rem;
+  max-width: 720px;
+}
+
+.article-list h2,
+.article-list h3 {
+  font-size: 1.25rem;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.article-list p {
+  margin: 0;
+}
+
+.article-list .article-list__meta,
+.article-list__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.article-list__all {
+  margin: 2rem 0 0;
+  font-weight: 600;
+}
+
+.article-nav,
+.article-page,
+.article-footer {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.article-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.article-nav__brand {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.article-nav nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.article-page {
+  padding-block: 2rem 4rem;
+}
+
+.article-header {
+  margin-bottom: 2.5rem;
+}
+
+.article-header h1 {
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+}
+
+.article-header__description {
+  margin: 0.75rem 0 1rem;
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+}
+
+.article-header .project-card__tags {
+  margin-top: 1rem;
+}
+
+.article-footer {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.article-footer p {
+  margin: 0 0 0.25rem;
+}
+
+/* Text of an article, as written in Markdown */
+.prose {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.prose h2 {
+  font-size: 1.55rem;
+  margin: 2.75rem 0 0.75rem;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose table,
+.prose blockquote {
+  margin: 0 0 1.25rem;
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text-muted);
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--color-bg-alt-2);
+  border-radius: 3px;
+}
+
+.prose pre {
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  line-height: 1.6;
+}
+
+.hljs-comment {
+  color: var(--color-text-muted);
+}
+
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal {
+  color: var(--color-accent-strong);
+}
+
+.hljs-string,
+.hljs-number,
+.hljs-attr {
+  color: var(--color-code-string);
 }
