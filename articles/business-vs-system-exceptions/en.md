@@ -6,20 +6,20 @@ tags: UiPath, REFramework, Exception handling
 draft: true
 ---
 
-In REFramework, the type of an exception is a decision, not a label. It tells the robot whether trying again could work.
+When you throw an exception in REFramework, its type tells the framework whether to try the item again. If you pick the wrong one, the robot either wastes time on retries or gives up on something that would have worked a minute later.
 
-## The rule
+## The one-minute test
 
-Ask one question: **if the robot runs this same item again in one minute, could the result change?**
+I would start with this question: if the robot ran the same item again in one minute, could the result change?
 
 | Answer | Type | What REFramework does |
 | --- | --- | --- |
 | No | `BusinessRuleException` | Marks the item as failed and moves to the next one |
 | Yes | Any other exception (system) | Restarts the applications and retries, up to the configured limit |
 
-## Business exception: the data is the problem
+## When the data is wrong
 
-An invoice with no number will still have no number on the second try. Retrying only wastes robot time.
+If an invoice arrives without a number, it still won't have one on the second try. That's a business exception, because someone has to fix the data first.
 
 ```vbnet
 If String.IsNullOrWhiteSpace(invoiceNumber) Then
@@ -27,25 +27,21 @@ If String.IsNullOrWhiteSpace(invoiceNumber) Then
 End If
 ```
 
-Write the message for the person who will fix the data. "Invoice number is missing" helps. "Validation failed" does not.
+That person will probably only see the message, so say what's wrong and in which item. With something like "Validation failed", they would have to open the log to find out what to correct.
 
-## System exception: the environment is the problem
+## When the environment fails
 
-A selector that was not found, a timeout or an application that closed may all work on the next try. Let these errors rise to the framework, and do not turn them into business exceptions.
+Selectors that aren't found, timeouts and applications that close on their own are different, since any of them may work on the next attempt. Let these errors go up to the framework, which already knows how to restart and retry.
 
-## The common mistake
+## Watch out for the catch-all
 
-Catching everything and throwing it again as a business exception hides real failures:
+It's tempting to catch everything and throw it again as a business exception:
 
 ```vbnet
 Catch ex As Exception
     Throw New BusinessRuleException(ex.Message)
 ```
 
-A slow application now looks like bad data. The item is never retried, and the business team gets a problem that is not theirs.
+The problem is that a slow application now looks like bad data. REFramework never retries the item, and the business team gets a failure they can't fix.
 
-## Before you throw
-
-- Could a retry work? If so, leave it as a system exception.
-- Does the message say what is wrong with the data, and in which item?
-- Does someone know what to do when this exception reaches the report?
+So if a retry could work, leave it as a system exception. And before you add a new business exception, check that someone will know what to do when it shows up in the report.
