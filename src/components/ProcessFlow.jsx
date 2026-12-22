@@ -1,4 +1,4 @@
-import { sections } from '../data'
+import { useLanguage } from '../language'
 import useActiveSection from '../hooks/useActiveSection'
 import { scrollToSection } from '../scrollToSection'
 
@@ -9,6 +9,8 @@ const START_Y = 36
 const LABEL_OFFSET = 36
 
 export default function ProcessFlow({ name }) {
+  const { t } = useLanguage()
+  const { sections } = t
   const active = useActiveSection(sections)
   const activeIndex = sections.findIndex((section) => section.href === active)
 
@@ -20,7 +22,7 @@ export default function ProcessFlow({ name }) {
 
   return (
     <svg className="process-flow" viewBox={`0 0 220 ${lastY + LABEL_OFFSET + 12}`}>
-      <title>{`Progresso de navegação pelas seções — ${name}`}</title>
+      <title>{`${t.ui.navProgress} — ${name}`}</title>
 
       <line
         className="process-flow__rail"

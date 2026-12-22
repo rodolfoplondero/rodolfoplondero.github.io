@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react'
 import useTheme from '../hooks/useTheme'
 import useClock from '../hooks/useClock'
 import useActiveSection from '../hooks/useActiveSection'
-import { profile, sections as links } from '../data'
+import { profile } from '../data'
+import { LANGUAGES, useLanguage } from '../language'
+import { formatUptime } from '../uptime'
 import { scrollToSection } from '../scrollToSection'
 
 export default function Navbar() {
+  const { language, setLanguage, t } = useLanguage()
+  const links = t.sections
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [theme, toggleTheme] = useTheme()
-  const clock = useClock(profile.timezone, profile.locale)
+  const clock = useClock(profile.timezone, language)
   const active = useActiveSection(links)
 
   useEffect(() => {
@@ -35,7 +39,7 @@ export default function Navbar() {
           <a
             href="#top"
             className="navbar__brand-id"
-            data-hover={profile.processMeta}
+            data-hover={formatUptime(profile.rpaSince)}
             onClick={(e) => handleNavClick(e, '#top')}
           >
             RL-01
@@ -56,12 +60,28 @@ export default function Navbar() {
           ))}
         </nav>
 
+        <div className="lang-switch" role="group" aria-label={t.ui.language}>
+          {LANGUAGES.map(({ code, label, name }) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              title={name}
+              aria-label={name}
+              aria-pressed={language === code}
+              onClick={() => setLanguage(code)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         <button
           type="button"
           className="theme-switch"
           role="switch"
           aria-checked={theme === 'dark'}
-          aria-label="Alternar modo claro/escuro"
+          aria-label={t.ui.toggleTheme}
           onClick={toggleTheme}
         >
           <span className="theme-switch__track">
@@ -78,7 +98,7 @@ export default function Navbar() {
         <button
           type="button"
           className="navbar__toggle"
-          aria-label="Abrir menu"
+          aria-label={t.ui.openMenu}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >

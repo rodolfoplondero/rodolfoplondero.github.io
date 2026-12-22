@@ -1,4 +1,4 @@
-import { projects } from '../data'
+import { useLanguage } from '../language'
 import Reveal from './Reveal'
 import { ExternalLinkIcon, GitHubIcon } from '../icons'
 import {
@@ -10,19 +10,21 @@ import {
 const illustrations = [AutomationGridIllustration, IntegrationHubIllustration, ComponentTreeIllustration]
 
 export default function Projects() {
+  const { t, sectionLabel } = useLanguage()
+
   return (
     <section id="projetos" className="section">
       <Reveal as="p" className="queue-tag">
-        QUEUE: PROJETOS
+        QUEUE: {sectionLabel('projetos').toUpperCase()}
       </Reveal>
       <Reveal as="h2" className="section__title">
-        Projetos
+        {sectionLabel('projetos')}
       </Reveal>
       <div className="projects">
-        {projects.map((project, i) => {
+        {t.projects.map((project, i) => {
           const Illustration = illustrations[i % illustrations.length]
           return (
-            <Reveal key={project.title} as="article" className="project-card" delay={i * 100}>
+            <Reveal key={i} as="article" className="project-card" delay={i * 100}>
               <div className="project-card__cover">
                 <Illustration />
               </div>
@@ -39,18 +41,18 @@ export default function Projects() {
                     {project.repo && (
                       <a href={project.repo} target="_blank" rel="noreferrer">
                         <GitHubIcon className="icon" />
-                        Código
+                        {t.ui.code}
                       </a>
                     )}
                     {project.demo && (
                       <a href={project.demo} target="_blank" rel="noreferrer">
                         <ExternalLinkIcon className="icon" />
-                        Demo
+                        {project.demoLabel ?? 'Demo'}
                       </a>
                     )}
                   </div>
                 ) : (
-                  <p className="project-card__note">Projeto corporativo — detalhes confidenciais</p>
+                  <p className="project-card__note">{t.ui.confidential}</p>
                 )}
               </div>
             </Reveal>

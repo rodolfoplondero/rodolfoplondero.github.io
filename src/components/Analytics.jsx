@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Reveal from './Reveal'
 import useGitHubStats from '../hooks/useGitHubStats'
 import { profile } from '../data'
+import { useLanguage } from '../language'
 import { GitHubIcon, StarIcon } from '../icons'
 
 const TOP_LANGUAGES = 8
@@ -25,6 +26,7 @@ const LANGUAGE_COLOURS = {
   PowerShell: '#012456',
   Python: '#3572A5',
   Ruby: '#701516',
+  Rust: '#dea584',
   Shell: '#89e051',
   TeX: '#3D6117',
   TypeScript: '#3178c6',
@@ -41,10 +43,11 @@ function colourFor(name) {
 const percent = (share) => `${(share * 100).toFixed(1)}%`
 
 export default function Analytics() {
+  const { t, sectionLabel } = useLanguage()
   const { status, data } = useGitHubStats()
   const [selected, setSelected] = useState(null)
   const [hovered, setHovered] = useState(null)
-  const [sort, setSort] = useState('stars')
+  const [sort, setSort] = useState('recent')
 
   const languages = useMemo(
     () => (data?.languages ?? []).slice(0, TOP_LANGUAGES),
@@ -74,21 +77,21 @@ export default function Analytics() {
   return (
     <section id="analytics" className="section">
       <Reveal as="p" className="queue-tag">
-        QUEUE: ANALYTICS
+        QUEUE: {sectionLabel('analytics').toUpperCase()}
       </Reveal>
       <Reveal as="h2" className="section__title">
-        Analytics
+        {sectionLabel('analytics')}
       </Reveal>
 
       {status !== 'ready' ? (
         <Reveal as="p" className="analytics__lead">
           {status === 'loading' ? (
-            'Carregando dados do GitHub…'
+            t.analytics.loading
           ) : (
             <>
-              Não foi possível carregar os dados agora. Eles estão sempre disponíveis no{' '}
+              {t.analytics.errorBefore}
               <a href={profile.github} target="_blank" rel="noreferrer">
-                meu perfil no GitHub
+                {t.analytics.errorLink}
               </a>
               .
             </>
@@ -122,13 +125,14 @@ function AnalyticsBody({
   languages,
   repositories,
 }) {
+  const { t } = useLanguage()
+  const labels = t.analytics
   const totals = data.profile
 
   return (
     <>
       <Reveal as="p" className="analytics__lead">
-        Dados do meu GitHub, atualizados semanalmente. Passe o mouse na barra para ver cada
-        linguagem e clique para filtrar os repositórios.
+        {labels.lead}
       </Reveal>
 
       <Reveal className="analytics">
@@ -138,23 +142,23 @@ function AnalyticsBody({
                 counting the list keeps this tile consistent with what is
                 rendered below it rather than with the raw profile count. */}
             <span className="analytics__figure">{data.repositories.length}</span>
-            <span className="analytics__label">repositórios</span>
+            <span className="analytics__label">{labels.repositories}</span>
           </li>
           <li>
             <span className="analytics__figure">{totals.stars}</span>
-            <span className="analytics__label">estrelas</span>
+            <span className="analytics__label">{labels.stars}</span>
           </li>
           <li>
             <span className="analytics__figure">{totals.followers}</span>
-            <span className="analytics__label">seguidores</span>
+            <span className="analytics__label">{labels.followers}</span>
           </li>
           <li>
             <span className="analytics__figure">{data.languages.length}</span>
-            <span className="analytics__label">linguagens</span>
+            <span className="analytics__label">{labels.languages}</span>
           </li>
         </ul>
 
-        <div className="analytics__bar" role="img" aria-label="Distribuição de linguagens">
+        <div className="analytics__bar" role="img" aria-label={labels.distribution}>
           {languages.map((language) => (
             <button
               key={language.name}
@@ -208,22 +212,22 @@ function AnalyticsBody({
           <p className="analytics__filter" aria-live="polite">
             {selected ? (
               <>
-                {repositories.length} repositório{repositories.length === 1 ? '' : 's'} em{' '}
+                {labels.filtered(repositories.length)}{' '}
                 <strong>{selected}</strong>
                 <button type="button" className="analytics__clear" onClick={() => setSelected(null)}>
-                  limpar filtro
+                  {labels.clear}
                 </button>
               </>
             ) : (
-              `${repositories.length} repositórios públicos`
+              labels.total(repositories.length)
             )}
           </p>
           <label className="analytics__sort">
-            ordenar por
+            {labels.sortBy}
             <select value={sort} onChange={(event) => setSort(event.target.value)}>
-              <option value="stars">estrelas</option>
-              <option value="recent">atualização</option>
-              <option value="name">nome</option>
+              <option value="recent">{labels.sortRecent}</option>
+              <option value="stars">{labels.sortStars}</option>
+              <option value="name">{labels.sortName}</option>
             </select>
           </label>
         </div>

@@ -1,7 +1,10 @@
 import { profile } from '../data'
+import { useLanguage } from '../language'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../icons'
 
 export default function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section id="top" className="hero">
       <span className="hero__blob hero__blob--a" aria-hidden="true" />
@@ -18,17 +21,19 @@ export default function Hero() {
           <span className="status-pill status-pill--run">● RUNNING</span>
         </p>
         <h1>{profile.name}</h1>
-        <h2>{profile.role}</h2>
-        <p className="hero__tagline">{profile.tagline}</p>
+        <h2>{t.role}</h2>
+        <p className="hero__tagline">{t.tagline}</p>
 
         <div className="hero__actions">
           <a className="btn btn--primary" href="#projetos">
-            Ver projetos
+            {t.ui.viewProjects}
           </a>
-          <a className="btn btn--ghost" href={profile.resumeFile} download>
-            <DownloadIcon className="icon" />
-            Baixar currículo
-          </a>
+          {profile.resumeFile && (
+            <a className="btn btn--ghost" href={profile.resumeFile} download>
+              <DownloadIcon className="icon" />
+              {t.ui.downloadResume}
+            </a>
+          )}
         </div>
 
         <div className="hero__social">
