@@ -22,7 +22,9 @@ There is no test suite configured in this repo.
 
 **Content lives in `src/content/`, one file per language.** `en.js` (the default) and `pt-BR.js` hold every translated string: `about`, `skills`, `projects`, `experience`, `education`, `certifications`, section labels and UI text. The two files must keep the same shape, so any content change goes in both. `src/data.js` holds only language-independent data (contacts, links, dates). Section components read content through `useLanguage()` and hold no copy of their own.
 
-**Language selection.** `src/components/LanguageProvider.jsx` picks the language from `?lang=`, then `localStorage`, then English; the browser language is ignored on purpose. Section ids stay the same in every language so shared anchors keep working.
+**One URL and one prerendered HTML file per language.** English is `/`, Portuguese is `/pt-br/`, and the path alone decides the language (`src/language.js`). An inline script in `index.html` redirects old `?lang=` links and returning visitors who chose Portuguese; the browser language is ignored on purpose. Section ids stay the same in every language so shared anchors keep working.
+
+**Prerendering.** `npm run build` runs the client build, an SSR build of `src/entry-server.jsx`, then `scripts/prerender.js`, which fills `#root` and the `<head>` tags from `src/seo.js` and writes the sitemap. `src/main.jsx` hydrates that HTML. So the first render must be the same at build time and in the browser: never read `window`, `localStorage` or the current time while rendering. Use an effect, or `useMounted`.
 
 **Single page, section-per-component.** `src/App.jsx` composes the page top to bottom: `Navbar`, `Hero`, `About`, `Skills`, `Projects`, `Resume`, `Contact`, `Footer`. Each section component renders a `<section id="...">` whose `id` must match the corresponding entry in `sections` in both content files — the navbar's scroll-spy (`IntersectionObserver` over those same ids) and the smooth-scroll anchors both depend on that match.
 

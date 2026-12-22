@@ -4,8 +4,31 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Rodolfo Londero — Senior RPA Engineer and UiPath specialist. Personal résumé and portfolio." />
-    <title>Rodolfo Londero — Portfolio</title>
+    <!--seo:start-->
+    <!-- Dev only: the build replaces this block with src/seo.js, per language. -->
+    <title>Rodolfo Londero</title>
+    <meta name="description" content="" />
+    <!--seo:end-->
+    <script>
+      // Runs before paint: redirects old ?lang= links and returning visitors
+      // who chose Portuguese, and applies the stored theme.
+      ;(function () {
+        var stored = {}
+        try {
+          stored = { theme: localStorage.theme, language: localStorage.language }
+        } catch (e) {}
+        var path = location.pathname
+        var asked = new URLSearchParams(location.search).get('lang')
+        var target = asked === 'pt-BR' ? '/pt-br/' : asked === 'en' ? '/' : null
+        // Remembered, so the English page does not send the visitor back.
+        if (target) try { localStorage.language = asked } catch (e) {}
+        if (!asked && path === '/' && stored.language === 'pt-BR') target = '/pt-br/'
+        if (target && target !== path) location.replace(target + location.hash)
+        if (stored.theme === 'light' || stored.theme === 'dark')
+          document.documentElement.dataset.theme = stored.theme
+      })()
+    </script>
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -2,9 +2,9 @@ import { links } from '../data'
 
 export default {
   meta: {
-    title: 'Rodolfo Londero — Portfolio',
+    title: 'Rodolfo Londero | Senior RPA Engineer, UiPath Specialist',
     description:
-      'Rodolfo Londero — Senior RPA Engineer and UiPath specialist. Personal résumé and portfolio.',
+      'Senior RPA Engineer specialized in UiPath, C#/.NET and API integrations. Résumé, projects and open-source tools by Rodolfo Londero, based in Brazil.',
   },
 
   role: 'Senior RPA Engineer | UiPath Specialist',

@@ -16,6 +16,9 @@ npm run build
 npm run preview
 ```
 
+O build também pré-renderiza uma página HTML por idioma (`/` e `/pt-br/`) e gera
+o `sitemap.xml`. Título, descrição, Open Graph e JSON-LD saem de `src/seo.js`.
+
 ## Personalizando o conteúdo
 
 O site abre em inglês e tem um seletor EN/PT na barra. Os textos ficam em
@@ -23,7 +26,7 @@ O site abre em inglês e tem um seletor EN/PT na barra. Os textos ficam em
 estrutura. Dados comuns aos dois idiomas (nome, contatos, links) ficam em
 `src/data.js`.
 
-Para abrir direto em português, use `https://rodolfoplondero.github.io/?lang=pt-BR`.
+Para abrir direto em português, use `https://rodolfoplondero.github.io/pt-br/`.
 
 O botão de download do currículo exporta em PDF o Google Doc de cada idioma
 (ids em `src/data.js`), sempre na versão atual. Os documentos precisam estar

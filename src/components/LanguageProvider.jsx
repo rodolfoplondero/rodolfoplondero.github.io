@@ -1,30 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import en from '../content/en'
-import ptBR from '../content/pt-BR'
-import { DEFAULT_LANGUAGE, LanguageContext } from '../language'
+import {
+  LANGUAGE_STORAGE_KEY,
+  LanguageContext,
+  findLanguage,
+  languageFromPath,
+} from '../language'
 
-const CONTENT = { en, 'pt-BR': ptBR }
-const STORAGE_KEY = 'language'
-
-const isSupported = (code) => Object.hasOwn(CONTENT, code)
-
-// ?lang= wins so a link can point at one language, then the visitor's last
-// choice. The browser language is deliberately ignored: English is the default.
-function getInitialLanguage() {
-  const requested = new URLSearchParams(window.location.search).get('lang')
-  if (requested && isSupported(requested)) return requested
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored && isSupported(stored)) return stored
-  } catch {
-    // Storage can be blocked; the default still applies.
-  }
-  return DEFAULT_LANGUAGE
-}
-
-export default function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState(getInitialLanguage)
-  const t = CONTENT[language]
+export default function LanguageProvider({ initialLanguage, children }) {
+  const [language, setLanguageState] = useState(initialLanguage)
+  const t = findLanguage(language).content
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -32,18 +16,21 @@ export default function LanguageProvider({ children }) {
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
   }, [language, t])
 
+  // Section links push history entries, so Back can cross a language switch.
+  useEffect(() => {
+    const onPopState = () => setLanguageState(languageFromPath(window.location.pathname))
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
   const setLanguage = useCallback((next) => {
     setLanguageState(next)
     try {
-      localStorage.setItem(STORAGE_KEY, next)
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, next)
     } catch {
       // Not remembered, but the switch still works for this visit.
     }
-    // Keep the address in step, so a reload or a copied link matches the page.
-    const url = new URL(window.location.href)
-    if (next === DEFAULT_LANGUAGE) url.searchParams.delete('lang')
-    else url.searchParams.set('lang', next)
-    window.history.replaceState(null, '', url)
+    window.history.replaceState(null, '', findLanguage(next).path + window.location.hash)
   }, [])
 
   const value = useMemo(
