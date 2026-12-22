@@ -1,31 +1,53 @@
 // Runs after both Vite builds: turns dist/index.html, which has an empty #root,
-// into one complete HTML file per language, and writes the sitemap.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { LANGUAGES, SITE_URL, render, renderHead } from '../dist-ssr/entry-server.js'
+// into one complete HTML file per page and language, and writes the sitemap.
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { LANGUAGES, SITE_URL, render, renderArticlePages, renderHomeHead } from '../dist-ssr/entry-server.js'
+import { ARTICLES_DIR, loadArticles } from './articles.js'
+import { fill, fillPage } from './html.js'
 
 const template = await readFile('dist/index.html', 'utf8')
+// Article pages are plain HTML: they keep the styles and drop the app.
+const articleTemplate = fill(template, /<script type="module"[^>]*><\/script>/, '')
 
-// Function replacers, so a "$" in the content is never read as a pattern.
-function fill(html, pattern, value) {
-  if (!pattern.test(html)) throw new Error(`index.html has nothing that matches ${pattern}`)
-  return html.replace(pattern, () => value)
+async function writePage(source, page) {
+  await mkdir(`dist${page.path}`, { recursive: true })
+  await writeFile(`dist${page.path}index.html`, fillPage(source, page))
 }
 
-for (const { code, path } of LANGUAGES) {
-  let html = fill(template, /<html lang="[^"]*">/, `<html lang="${code}">`)
-  html = fill(html, /<!--seo:start-->[\s\S]*<!--seo:end-->/, renderHead(code))
-  html = fill(html, /<div id="root"><\/div>/, `<div id="root">${render(code)}</div>`)
-  await mkdir(`dist${path}`, { recursive: true })
-  await writeFile(`dist${path}index.html`, html)
+const homePages = LANGUAGES.map(({ code, path }) => ({
+  code,
+  path,
+  head: renderHomeHead(code),
+  body: render(code),
+  alternates: LANGUAGES,
+}))
+for (const page of homePages) await writePage(template, page)
+
+const articles = await loadArticles()
+const articlePages = renderArticlePages(articles)
+for (const page of articlePages) await writePage(articleTemplate, page)
+
+for (const folder of new Set(articles.map((article) => article.folder))) {
+  await cp(`${ARTICLES_DIR}/${folder}`, `dist/articles/${folder}`, {
+    recursive: true,
+    filter: (file) => !file.endsWith('.md'),
+  })
 }
 
-const alternates = LANGUAGES.map(
-  ({ code, path }) =>
-    `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${path}"/>\n`,
-).join('')
-const urls = LANGUAGES.map(
-  ({ path }) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n${alternates}  </url>\n`,
-).join('')
+const urls = [...homePages, ...articlePages]
+  .map(({ path, lastModified, alternates }) =>
+    [
+      '  <url>',
+      `    <loc>${SITE_URL}${path}</loc>`,
+      ...(lastModified ? [`    <lastmod>${lastModified}</lastmod>`] : []),
+      ...alternates.map(
+        (other) =>
+          `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}"/>`,
+      ),
+      '  </url>\n',
+    ].join('\n'),
+  )
+  .join('')
 await writeFile(
   'dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>

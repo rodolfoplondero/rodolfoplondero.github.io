@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14">
+  <text x="0" y="20" style="fill: var(--color-text, #10151c)">Como exceção de negócio</text>
+  <rect x="0" y="30" width="66" height="30" rx="3" style="fill: var(--color-accent, #c97b12)" />
+  <text x="76" y="50" font-weight="600" style="fill: var(--color-text, #10151c)">1 execução</text>
+  <text x="0" y="94" style="fill: var(--color-text, #10151c)">Como exceção de sistema</text>
+  <rect x="0" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #c97b12)" />
+  <rect x="70" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #c97b12)" />
+  <rect x="140" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #c97b12)" />
+  <rect x="210" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #c97b12)" />
+  <text x="286" y="124" font-weight="600" style="fill: var(--color-text, #10151c)">4 execuções</text>
+</svg>

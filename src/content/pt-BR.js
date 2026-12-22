@@ -19,6 +19,7 @@ export default {
     { id: 'sobre', href: '#sobre', label: 'Sobre' },
     { id: 'skills', href: '#skills', label: 'Skills' },
     { id: 'projetos', href: '#projetos', label: 'Projetos' },
+    { id: 'artigos', href: '#artigos', label: 'Artigos' },
     { id: 'analytics', href: '#analytics', label: 'Analytics' },
     { id: 'curriculo', href: '#curriculo', label: 'Currículo' },
     { id: 'contato', href: '#contato', label: 'Contato' },
@@ -61,6 +62,17 @@ export default {
     sortRecent: 'atualização',
     sortStars: 'estrelas',
     sortName: 'nome',
+  },
+
+  articlesUi: {
+    title: 'Artigos',
+    description: 'Artigos sobre UiPath, RPA e engenharia de automação.',
+    all: 'Todos os artigos',
+    minutes: (count) => `${count} min de leitura`,
+    updated: 'Atualizado em',
+    draft: 'Rascunho',
+    writtenBy: 'Escrito por',
+    contact: 'Contato',
   },
 
   about: `Sou Engenheiro de RPA sênior, especializado em UiPath, com experiência no desenho,

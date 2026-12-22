@@ -19,6 +19,10 @@ npm run preview
 O build também pré-renderiza uma página HTML por idioma (`/` e `/pt-br/`) e gera
 o `sitemap.xml`. Título, descrição, Open Graph e JSON-LD saem de `src/seo.js`.
 
+## Artigos
+
+Ficam em `articles/`, em Markdown. Veja `articles/README.md`.
+
 ## Personalizando o conteúdo
 
 O site abre em inglês e tem um seletor EN/PT na barra. Os textos ficam em

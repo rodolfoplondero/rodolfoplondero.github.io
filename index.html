@@ -18,8 +18,9 @@
           stored = { theme: localStorage.theme, language: localStorage.language }
         } catch (e) {}
         var path = location.pathname
+        var isHome = path === '/' || /^\/pt-br\/?$/.test(path)
         var asked = new URLSearchParams(location.search).get('lang')
-        var target = asked === 'pt-BR' ? '/pt-br/' : asked === 'en' ? '/' : null
+        var target = !isHome ? null : asked === 'pt-BR' ? '/pt-br/' : asked === 'en' ? '/' : null
         // Remembered, so the English page does not send the visitor back.
         if (target) try { localStorage.language = asked } catch (e) {}
         if (!asked && path === '/' && stored.language === 'pt-BR') target = '/pt-br/'

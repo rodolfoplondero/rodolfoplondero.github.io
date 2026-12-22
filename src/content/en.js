@@ -21,6 +21,8 @@ export default {
     { id: 'sobre', href: '#sobre', label: 'About' },
     { id: 'skills', href: '#skills', label: 'Skills' },
     { id: 'projetos', href: '#projetos', label: 'Projects' },
+    // Shown only once there is a published article (src/language.js).
+    { id: 'artigos', href: '#artigos', label: 'Articles' },
     { id: 'analytics', href: '#analytics', label: 'Analytics' },
     { id: 'curriculo', href: '#curriculo', label: 'Résumé' },
     { id: 'contato', href: '#contato', label: 'Contact' },
@@ -63,6 +65,17 @@ export default {
     sortRecent: 'last update',
     sortStars: 'stars',
     sortName: 'name',
+  },
+
+  articlesUi: {
+    title: 'Articles',
+    description: 'Articles about UiPath, RPA and automation engineering.',
+    all: 'All articles',
+    minutes: (count) => `${count} min read`,
+    updated: 'Updated',
+    draft: 'Draft',
+    writtenBy: 'Written by',
+    contact: 'Contact',
   },
 
   about: `I'm a Senior RPA Engineer specialized in UiPath, with experience designing, building and
