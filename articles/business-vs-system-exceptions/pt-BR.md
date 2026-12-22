@@ -6,46 +6,40 @@ date: 2026-12-22
 tags: UiPath, REFramework, Tratamento de exceções
 ---
 
-Quando você lança uma exceção no REFramework, o tipo dela diz ao framework se vale tentar o item de novo. Se você errar o tipo, o robô perde tempo repetindo à toa ou desiste de algo que teria funcionado um minuto depois.
+No REFramework, o tipo da exceção decide se o robô tenta o item de novo. Para escolher o tipo, imagine processar o mesmo item um minuto depois:
 
-## O teste de um minuto
+![Fluxograma. Se o resultado não pode mudar, lance uma BusinessRuleException: o item é marcado como falho e o robô segue. Se pode, deixe como exceção de sistema: o robô reinicia e repete até o limite, e depois segue.](flow.pt-BR.svg)
 
-Eu começaria por esta pergunta: se o robô processasse o mesmo item daqui a um minuto, o resultado poderia mudar?
+## Dado errado: pare e avise
 
-![Fluxograma. Se o resultado não pode mudar, lance uma BusinessRuleException: o item é marcado como falho e o robô segue. Se pode, deixe como exceção de sistema: o robô reinicia e repete até o limite, e depois segue.](flow.pt-BR.svg "O que cada resposta provoca no REFramework")
+![Três quadros. Uma nota chega sem número e o robô para. O robô tenta de novo e a nota continua sem número. Uma pessoa preenche o número e agora dá para rodar.](data.pt-BR.svg)
 
-No framework, [tudo o que não é `BusinessRuleException`](https://docs.uipath.com/ixp/automation-cloud/latest/cm-user-guide/uipath-automation-framework) conta como exceção de sistema. Se os itens vêm de uma fila do Orchestrator, a nova tentativa também depende do [Auto Retry estar ligado nessa fila](https://docs.uipath.com/orchestrator/standalone/2025.10/user-guide/business-exception-vs-application-exception).
+Lance uma exceção de negócio e diga o que precisa ser corrigido:
 
-## Quando o dado está errado
+```vbnet
+Throw New BusinessRuleException("Nota sem número.")
+```
 
-Se uma nota chega sem número, ela vai continuar sem número na segunda tentativa. É uma exceção de negócio, porque alguém precisa corrigir o dado antes. Tratada como exceção de sistema, a mesma nota gastaria todas as tentativas:
+## Falha na aplicação: tente de novo
+
+![Três quadros. Uma aplicação trava e o robô para. O robô reinicia a aplicação e tenta de novo. Funciona, sem ajuda de ninguém.](environment.pt-BR.svg)
+
+Aqui você não precisa lançar nada. Deixe o erro subir, porque [tudo o que não é `BusinessRuleException`](https://docs.uipath.com/ixp/automation-cloud/latest/cm-user-guide/uipath-automation-framework) pode ser tentado de novo. Se usar fila do Orchestrator, [ligue também o Auto Retry](https://docs.uipath.com/orchestrator/standalone/2025.10/user-guide/business-exception-vs-application-exception).
+
+## Quanto custa errar o tipo
 
 ![Gráfico de barras: 1 execução como exceção de negócio, 4 execuções como exceção de sistema.](runs.pt-BR.svg "Execuções gastas com uma nota sem número, com limite de 3 novas tentativas")
 
-```vbnet
-If String.IsNullOrWhiteSpace(numeroNota) Then
-    Throw New BusinessRuleException("Nota sem número.")
-End If
-```
+## Não misture os dois
 
-Quem vai corrigir o dado provavelmente só vai ver a mensagem, então diga o que está errado e em qual item. Com um "Falha na validação", essa pessoa teria que abrir o log para descobrir o que corrigir.
+![Dado errado e aplicação lenta viram a mesma BusinessRuleException, e quem recebe não sabe qual delas consegue resolver.](catch-all.pt-BR.svg)
 
-## Quando o ambiente falha
-
-Seletor não encontrado, timeout e aplicação que fecha sozinha são outro caso, porque qualquer um deles pode dar certo na próxima tentativa. Deixe esses erros subirem até o framework, que já sabe reiniciar e tentar de novo.
-
-## Cuidado com o catch genérico
-
-Dá vontade de capturar tudo e relançar como exceção de negócio:
+É o que acontece quando você captura tudo e relança como exceção de negócio:
 
 ```vbnet
 Catch ex As Exception
-    Throw New BusinessRuleException(ex.Message)
+    Throw New BusinessRuleException(ex.Message) ' evite isto
 ```
-
-O problema é que uma aplicação lenta passa a parecer dado errado. O REFramework não tenta o item de novo, e a área de negócio recebe uma falha que não tem como resolver.
-
-Então, se tentar de novo pode funcionar, deixe como exceção de sistema. E antes de criar uma exceção de negócio nova, confira se alguém vai saber o que fazer quando ela aparecer no relatório.
 
 ## Referências
 
