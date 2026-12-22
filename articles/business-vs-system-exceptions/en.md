@@ -3,7 +3,6 @@ title: Business or system exception? How to choose in UiPath
 description: The type of exception you throw decides whether REFramework retries the transaction. A simple rule to pick the right one.
 date: 2026-12-22
 tags: UiPath, REFramework, Exception handling
-draft: true
 ---
 
 When you throw an exception in REFramework, its type tells the framework whether to try the item again. If you pick the wrong one, the robot either wastes time on retries or gives up on something that would have worked a minute later.

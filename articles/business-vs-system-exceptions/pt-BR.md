@@ -4,7 +4,6 @@ description: O tipo de exceção que você lança decide se o REFramework tenta 
 slug: excecao-de-negocio-ou-de-sistema
 date: 2026-12-22
 tags: UiPath, REFramework, Tratamento de exceções
-draft: true
 ---
 
 Quando você lança uma exceção no REFramework, o tipo dela diz ao framework se vale tentar o item de novo. Se você errar o tipo, o robô perde tempo repetindo à toa ou desiste de algo que teria funcionado um minuto depois.
