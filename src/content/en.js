@@ -11,6 +11,8 @@ export default {
   tagline:
     'I design and build end-to-end enterprise automation with UiPath, C#/.NET and API integrations, from architecture to production support.',
   location: 'Alegrete, Rio Grande do Sul, Brazil',
+  // Leave empty to hide the download button.
+  resumeUrl: links.resumeEn,
 
   // Shared by Navbar (link list + scroll-spy) and ProcessFlow (node list +
   // scroll-spy) — the ids must match each section's actual <section id="...">.

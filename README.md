@@ -25,8 +25,9 @@ estrutura. Dados comuns aos dois idiomas (nome, contatos, links) ficam em
 
 Para abrir direto em português, use `https://rodolfoplondero.github.io/?lang=pt-BR`.
 
-Para mostrar o botão de download do currículo, adicione o PDF em
-`public/resume.pdf` e preencha `profile.resumeFile` em `src/data.js`.
+O botão de download do currículo exporta em PDF o Google Doc de cada idioma
+(ids em `src/data.js`), sempre na versão atual. Os documentos precisam estar
+compartilhados como "qualquer pessoa com o link: leitor".
 
 O avatar do hero (`src/components/Avatar.jsx`) e as capas dos cards de projeto
 são placeholders com as iniciais/inicial do nome — para usar uma foto ou

@@ -28,8 +28,8 @@ export default function Hero() {
           <a className="btn btn--primary" href="#projetos">
             {t.ui.viewProjects}
           </a>
-          {profile.resumeFile && (
-            <a className="btn btn--ghost" href={profile.resumeFile} download>
+          {t.resumeUrl && (
+            <a className="btn btn--ghost" href={t.resumeUrl}>
               <DownloadIcon className="icon" />
               {t.ui.downloadResume}
             </a>

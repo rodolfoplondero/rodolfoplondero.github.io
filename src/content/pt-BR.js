@@ -11,6 +11,8 @@ export default {
   tagline:
     'Projeto e desenvolvo automações corporativas de ponta a ponta com UiPath, C#/.NET e integrações via API, da arquitetura ao suporte em produção.',
   location: 'Alegrete, Rio Grande do Sul, Brasil',
+  // Leave empty to hide the download button.
+  resumeUrl: links.resumePtBr,
 
   // Same ids as in en.js; see the note there.
   sections: [
