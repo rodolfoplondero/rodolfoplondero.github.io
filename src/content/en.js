@@ -204,7 +204,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
     {
       role: 'Systems Analyst and Developer',
       company: 'WebSeller',
-      period: 'Mar 2013 — Jun 2014',
+      period: 'Apr 2013 — Jul 2014',
       description:
         'Development of desktop and web applications with Delphi, PHP, MySQL and PostgreSQL for HR, auction and transport billing systems, including SOAP integrations.',
     },

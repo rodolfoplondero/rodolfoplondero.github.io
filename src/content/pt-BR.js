@@ -203,7 +203,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
     {
       role: 'Systems Analyst and Developer',
       company: 'WebSeller',
-      period: 'Mar 2013 — Jun 2014',
+      period: 'Abr 2013 — Jul 2014',
       description:
         'Desenvolvimento de aplicações desktop e web com Delphi, PHP, MySQL e PostgreSQL para sistemas de RH, leilões e faturamento de transporte, incluindo integrações via SOAP.',
     },
