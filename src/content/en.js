@@ -77,6 +77,18 @@ export default {
     updated: 'Updated',
     draft: 'Draft',
     writtenBy: 'Written by',
+    views: { one: '{count} view', other: '{count} views' },
+    reads: { one: '{count} read', other: '{count} reads' },
+    rating: {
+      title: 'Rate this article',
+      stars: ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'],
+      average: {
+        one: 'Average {average} out of 5 · {count} rating',
+        other: 'Average {average} out of 5 · {count} ratings',
+      },
+      thanks: 'Thank you! Your rating: {stars} out of 5.',
+      failed: 'The rating could not be sent. An ad blocker may have stopped it.',
+    },
     contact: 'Contact',
   },
 

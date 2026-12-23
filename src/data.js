@@ -7,11 +7,11 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/rodolfolondero',
 }
 
-// goatCounterCode must also be set in index.html's commented GoatCounter
-// <script data-goatcounter> snippet — the two must match.
+// The "CODE" of CODE.goatcounter.com. While empty, nothing is counted or shown.
+// The GoatCounter setting "Allow adding visitor counts on your website" must be
+// on, or the counts stay hidden.
 export const analytics = {
-  goatCounterCode: '',
-  countPath: 'TOTAL',
+  goatCounterCode: 'rodolfolondero',
 }
 
 // Google Docs exports the current version of the document as a PDF, so editing

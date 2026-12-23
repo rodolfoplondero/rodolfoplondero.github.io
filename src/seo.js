@@ -1,4 +1,4 @@
-import { profile } from './data'
+import { analytics, profile } from './data'
 import { LANGUAGES, findLanguage } from './language'
 
 export const SITE_URL = 'https://rodolfoplondero.github.io'
@@ -90,6 +90,11 @@ function renderHead({ code, path, title, description, type, alternates, data, ex
       .map((other) => `<meta property="og:locale:alternate" content="${locale(other.code)}" />`),
     // "<" is escaped so no text can close the script element.
     `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
+    ...(analytics.goatCounterCode
+      ? [
+          `<script data-goatcounter="https://${analytics.goatCounterCode}.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>`,
+        ]
+      : []),
   ].join('\n    ')
 }
 

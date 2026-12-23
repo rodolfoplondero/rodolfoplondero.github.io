@@ -1,5 +1,6 @@
 import { useLanguage } from '../language'
 import { formatDate } from '../formatDate'
+import ArticleRating from './ArticleRating'
 import ArticleShell from './ArticleShell'
 
 export default function ArticlePage({ article, alternates }) {
@@ -24,6 +25,21 @@ export default function ArticlePage({ article, alternates }) {
               </>
             )}
             {article.isDraft && ` · ${labels.draft}`}
+            {/* Filled by article-engagement.js. The read count is an event,
+                whose name in GoatCounter cannot start with "/". */}
+            <span
+              hidden
+              data-count-path={article.path}
+              data-one={labels.views.one}
+              data-other={labels.views.other}
+            />
+            <span
+              hidden
+              data-read-event
+              data-count-path={`read${article.path}`}
+              data-one={labels.reads.one}
+              data-other={labels.reads.other}
+            />
           </p>
           {article.tags.length > 0 && (
             <ul className="project-card__tags">
@@ -36,6 +52,7 @@ export default function ArticlePage({ article, alternates }) {
         {/* Written by the site's owner in articles/, never by a visitor. */}
         <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
       </article>
+      <ArticleRating path={article.path} />
     </ArticleShell>
   )
 }
