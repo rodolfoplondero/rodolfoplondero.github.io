@@ -20,11 +20,11 @@ export default {
   sections: [
     { id: 'sobre', href: '#sobre', label: 'About' },
     { id: 'skills', href: '#skills', label: 'Skills' },
-    { id: 'projetos', href: '#projetos', label: 'Projects' },
+    { id: 'curriculo', href: '#curriculo', label: 'Résumé' },
     // Shown only once there is a published article (src/language.js).
     { id: 'artigos', href: '#artigos', label: 'Articles' },
+    { id: 'projetos', href: '#projetos', label: 'Projects' },
     { id: 'analytics', href: '#analytics', label: 'Analytics' },
-    { id: 'curriculo', href: '#curriculo', label: 'Résumé' },
     { id: 'contato', href: '#contato', label: 'Contact' },
   ],
 
@@ -43,6 +43,8 @@ export default {
     certifications: 'Certifications',
     active: 'active',
     viewDetails: 'View details',
+    showMore: (count) => `Show more (${count})`,
+    showLess: 'Show less',
     close: 'Close',
     contactLead: "Let's talk. You can reach me by email or on social media.",
     rights: 'All rights reserved.',
@@ -65,8 +67,6 @@ export default {
     sortRecent: 'last update',
     sortStars: 'stars',
     sortName: 'name',
-    showMore: (count) => `Show more (${count})`,
-    showLess: 'Show less',
   },
 
   articlesUi: {
@@ -133,25 +133,24 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
     {
       title: 'Financial Automation at Scale',
       description:
-        'Portfolio of 200+ enterprise automations in production, covering finance, operations, HR and supply chain processes. Built with UiPath REFramework and API integrations to reduce the dependence on user interfaces and increase stability in critical environments.',
+        '200+ automations in production across finance, operations, HR and supply chain, using API integrations to depend less on user interfaces.',
       tags: ['UiPath', 'REFramework', 'SAP', '.NET'],
     },
     {
       title: 'Cross-Platform Automation',
       description:
-        'End-to-end automation initiatives integrating Salesforce, SAP, ServiceNow and Microsoft 365. Custom components in C#, VB.NET and Python, deployed to cloud and on-premises orchestrators with ongoing production support.',
+        'End-to-end automation across Salesforce, SAP, ServiceNow and Microsoft 365, with custom components and production support.',
       tags: ['UiPath', 'Salesforce', 'C#', 'Python'],
     },
     {
       title: 'Reusable Component Library',
       description:
-        'Reusable libraries and code review standards for an automation team, reducing rework and standardizing deliveries. CI/CD pipelines in Azure DevOps for versioning and controlled deployment.',
+        'Shared libraries, code review standards and CI/CD in Azure DevOps for an automation team.',
       tags: ['Azure DevOps', 'Git', 'UiPath', 'Governance'],
     },
     {
       title: 'Open With External Application',
-      description:
-        'VS Code extension for Windows that opens files in any installed application, chosen from a searchable list. Published on the Visual Studio Marketplace and Open VSX.',
+      description: 'VS Code extension for Windows that opens files in any installed application.',
       tags: ['TypeScript', 'VS Code', 'PowerShell'],
       repo: links.openWithExternal,
       demo: links.openWithExternalMarketplace,
@@ -160,19 +159,20 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
     {
       title: 'cleanr',
       description:
-        'CLI and desktop app that reclaims disk space from developer caches. It also audits NuGet packages against UiPath project.json files to find stale and unused ones.',
+        'Reclaims disk space from developer caches and finds unused UiPath NuGet packages.',
       tags: ['Rust', 'CLI', 'Windows'],
       repo: links.cleanr,
     },
     {
       title: 'images-organizer',
       description:
-        'Desktop app that suggests an order for hundreds of event photos using face recognition, pose and image similarity.',
+        'Suggests an order for hundreds of event photos using face recognition, pose and image similarity.',
       tags: ['Python', 'InsightFace', 'Windows'],
       repo: links.imagesOrganizer,
     },
   ],
 
+  // Entries marked `earlier` stay behind the "Show more" button.
   experience: [
     {
       role: 'Senior RPA Engineer',
@@ -220,6 +220,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       role: 'Electrical Engineering Intern',
       company: 'HCC Solar Energy',
       period: 'Feb 2019 — Aug 2019',
+      earlier: true,
       description:
         'Automated the generation of commercial proposals with VBA and Excel, and supported photovoltaic system projects.',
     },
@@ -227,6 +228,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       role: 'PHP Developer',
       company: 'Meta IT Services',
       period: 'Jul 2014 — Sep 2014',
+      earlier: true,
       description:
         'Development and maintenance of web applications in PHP and MySQL, with improvements to SAP environments through ABAP, in an agile team (Scrum/Kanban).',
     },
@@ -234,6 +236,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       role: 'Systems Analyst and Developer',
       company: 'WebSeller',
       period: 'Apr 2013 — Jul 2014',
+      earlier: true,
       description:
         'Development of desktop and web applications with Delphi, PHP, MySQL and PostgreSQL for HR, auction and transport billing systems, including SOAP integrations.',
     },

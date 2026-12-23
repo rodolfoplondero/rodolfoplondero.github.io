@@ -22,10 +22,10 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
-        <Projects />
-        <Articles />
-        <Analytics />
         <Resume />
+        <Articles />
+        <Projects />
+        <Analytics />
         <Contact />
       </main>
       <Footer />

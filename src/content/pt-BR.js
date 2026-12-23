@@ -18,10 +18,10 @@ export default {
   sections: [
     { id: 'sobre', href: '#sobre', label: 'Sobre' },
     { id: 'skills', href: '#skills', label: 'Skills' },
-    { id: 'projetos', href: '#projetos', label: 'Projetos' },
-    { id: 'artigos', href: '#artigos', label: 'Artigos' },
-    { id: 'analytics', href: '#analytics', label: 'Analytics' },
     { id: 'curriculo', href: '#curriculo', label: 'Currículo' },
+    { id: 'artigos', href: '#artigos', label: 'Artigos' },
+    { id: 'projetos', href: '#projetos', label: 'Projetos' },
+    { id: 'analytics', href: '#analytics', label: 'Analytics' },
     { id: 'contato', href: '#contato', label: 'Contato' },
   ],
 
@@ -40,6 +40,8 @@ export default {
     certifications: 'Certificações',
     active: 'ativo',
     viewDetails: 'Ver detalhes',
+    showMore: (count) => `Ver mais (${count})`,
+    showLess: 'Ver menos',
     close: 'Fechar',
     contactLead: 'Vamos conversar? Fico à disposição por email ou redes sociais.',
     rights: 'Todos os direitos reservados.',
@@ -62,8 +64,6 @@ export default {
     sortRecent: 'atualização',
     sortStars: 'estrelas',
     sortName: 'nome',
-    showMore: (count) => `Ver mais (${count})`,
-    showLess: 'Ver menos',
   },
 
   articlesUi: {
@@ -130,25 +130,25 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
     {
       title: 'Automação Financeira em Escala',
       description:
-        'Portfólio de 200+ automações corporativas em produção, cobrindo processos de finanças, operações, RH e supply chain. Solução construída com UiPath REFramework e integrações via API para reduzir a dependência de interface e aumentar a estabilidade em ambientes críticos.',
+        'Mais de 200 automações em produção em finanças, operações, RH e supply chain, com integrações via API para depender menos de interface.',
       tags: ['UiPath', 'REFramework', 'SAP', '.NET'],
     },
     {
       title: 'Automações Cross-Plataforma',
       description:
-        'Iniciativas de automação ponta a ponta integrando Salesforce, SAP, ServiceNow e Microsoft 365. Componentes customizados em C#, VB.NET e Python, com deploy em orquestradores cloud e on-premises e suporte contínuo em produção.',
+        'Automação de ponta a ponta entre Salesforce, SAP, ServiceNow e Microsoft 365, com componentes customizados e suporte em produção.',
       tags: ['UiPath', 'Salesforce', 'C#', 'Python'],
     },
     {
       title: 'Biblioteca de Componentes Reutilizáveis',
       description:
-        'Criação de bibliotecas reutilizáveis e padrões de code review para um time de automação, reduzindo retrabalho e padronizando entregas. Pipelines de CI/CD via Azure DevOps para versionamento e deploy controlado.',
+        'Bibliotecas compartilhadas, padrões de code review e CI/CD no Azure DevOps para um time de automação.',
       tags: ['Azure DevOps', 'Git', 'UiPath', 'Governança'],
     },
     {
       title: 'Open With External Application',
       description:
-        'Extensão do VS Code para Windows que abre arquivos em qualquer aplicativo instalado, escolhido em uma lista com busca. Publicada no Visual Studio Marketplace e no Open VSX.',
+        'Extensão do VS Code para Windows que abre arquivos em qualquer aplicativo instalado.',
       tags: ['TypeScript', 'VS Code', 'PowerShell'],
       repo: links.openWithExternal,
       demo: links.openWithExternalMarketplace,
@@ -157,14 +157,14 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
     {
       title: 'cleanr',
       description:
-        'CLI e app desktop que libera espaço em disco ocupado por caches de desenvolvimento. Também audita pacotes NuGet em relação aos project.json do UiPath para achar os antigos e sem uso.',
+        'Libera espaço ocupado por caches de desenvolvimento e acha pacotes NuGet do UiPath sem uso.',
       tags: ['Rust', 'CLI', 'Windows'],
       repo: links.cleanr,
     },
     {
       title: 'images-organizer',
       description:
-        'App desktop que sugere uma ordem para centenas de fotos de um evento usando reconhecimento facial, pose e semelhança de imagem.',
+        'Sugere uma ordem para centenas de fotos de um evento usando reconhecimento facial, pose e semelhança de imagem.',
       tags: ['Python', 'InsightFace', 'Windows'],
       repo: links.imagesOrganizer,
     },
@@ -218,6 +218,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       role: 'Estagiário de Engenharia Elétrica',
       company: 'HCC Solar Energy',
       period: 'Fev 2019 — Ago 2019',
+      earlier: true,
       description:
         'Automação da geração de propostas comerciais com VBA e Excel e apoio a projetos de sistemas fotovoltaicos.',
     },
@@ -225,6 +226,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       role: 'PHP Developer',
       company: 'Meta IT Services',
       period: 'Jul 2014 — Set 2014',
+      earlier: true,
       description:
         'Desenvolvimento e manutenção de aplicações web em PHP e MySQL, com melhorias em ambientes SAP via ABAP, em equipe ágil (Scrum/Kanban).',
     },
@@ -232,6 +234,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       role: 'Systems Analyst and Developer',
       company: 'WebSeller',
       period: 'Abr 2013 — Jul 2014',
+      earlier: true,
       description:
         'Desenvolvimento de aplicações desktop e web com Delphi, PHP, MySQL e PostgreSQL para sistemas de RH, leilões e faturamento de transporte, incluindo integrações via SOAP.',
     },

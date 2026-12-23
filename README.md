@@ -47,5 +47,4 @@ O botão de download do currículo exporta em PDF o Google Doc de cada idioma
 (ids em `src/data.js`), sempre na versão atual. Os documentos precisam estar
 compartilhados como "qualquer pessoa com o link: leitor".
 
-O visual segue a marca RPL (veja "Brand and theming" em `CLAUDE.md`). As capas dos
-cards de projeto são ilustrações em `src/illustrations.jsx`.
+O visual segue a marca RPL (veja "Brand and theming" em `CLAUDE.md`).

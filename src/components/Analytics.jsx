@@ -262,12 +262,12 @@ function AnalyticsBody({
           <button
             ref={moreRef}
             type="button"
-            className="btn btn--ghost analytics__more"
+            className="btn btn--ghost show-more"
             onClick={toggleExpanded}
             aria-expanded={expanded}
             aria-controls="analytics-repos"
           >
-            {expanded ? labels.showLess : labels.showMore(hiddenCount)}
+            {expanded ? t.ui.showLess : t.ui.showMore(hiddenCount)}
           </button>
         )}
       </Reveal>

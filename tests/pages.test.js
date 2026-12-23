@@ -16,8 +16,9 @@ const template = await readFile('index.html', 'utf8')
 describe.each(LANGUAGES)('home page in $code', ({ code, path, content }) => {
   const html = fillPage(template, { code, head: renderHomeHead(code), body: render(code) })
 
-  it('has a section for every link in the navbar', () => {
-    for (const { id } of content.sections) expect(html).toContain(`<section id="${id}"`)
+  it('has the sections in the same order as the navbar', () => {
+    const ids = [...html.matchAll(/<section id="([^"]+)"/g)].map(([, id]) => id)
+    expect(ids).toEqual(['top', ...content.sections.map(({ id }) => id)])
   })
 
   it('declares its language, address and translations', () => {

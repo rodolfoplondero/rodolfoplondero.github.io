@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useLanguage } from '../language'
 import ExperienceDialog from './ExperienceDialog'
 import Reveal from './Reveal'
@@ -7,6 +8,15 @@ import { AwardIcon, BriefcaseIcon, GraduationCapIcon } from '../icons'
 export default function Resume() {
   const { t, sectionLabel } = useLanguage()
   const [selected, setSelected] = useState(null)
+  const [expanded, setExpanded] = useState(false)
+  const moreRef = useRef(null)
+  const earlierCount = t.experience.filter((item) => item.earlier).length
+
+  const toggleExpanded = () => {
+    flushSync(() => setExpanded(!expanded))
+    // As in Analytics: collapsing can leave the visitor further down the page.
+    if (expanded) moreRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }
 
   return (
     <section id="curriculo" className="section">
@@ -20,11 +30,16 @@ export default function Resume() {
             <BriefcaseIcon className="icon" />
             {t.ui.experience}
           </h3>
-          <ol className="timeline">
+          <ol className="timeline" id="experience-list">
             {t.experience.map((item) => {
               const isActive = Boolean(item.current)
               return (
-                <li key={`${item.role}-${item.company}`} className={isActive ? 'is-active' : ''}>
+                <li
+                  key={`${item.role}-${item.company}`}
+                  className={isActive ? 'is-active' : ''}
+                  // Hidden rather than left out, so search engines still read it.
+                  hidden={Boolean(item.earlier) && !expanded}
+                >
                   <span className="timeline__period">
                     {item.period}
                     {isActive && <span className="status-pill">{t.ui.active}</span>}
@@ -47,6 +62,18 @@ export default function Resume() {
               )
             })}
           </ol>
+          {earlierCount > 0 && (
+            <button
+              ref={moreRef}
+              type="button"
+              className="btn btn--ghost show-more"
+              onClick={toggleExpanded}
+              aria-expanded={expanded}
+              aria-controls="experience-list"
+            >
+              {expanded ? t.ui.showLess : t.ui.showMore(earlierCount)}
+            </button>
+          )}
         </Reveal>
 
         <Reveal as="div" className="resume__column" delay={120}>
