@@ -40,6 +40,8 @@ export default {
     certifications: 'Certificações',
     active: 'ativo',
     viewDetails: 'Ver detalhes',
+    showMore: (count) => `Ver mais (${count})`,
+    showLess: 'Ver menos',
     close: 'Fechar',
     contactLead: 'Vamos conversar? Fico à disposição por email ou redes sociais.',
     rights: 'Todos os direitos reservados.',
@@ -62,8 +64,6 @@ export default {
     sortRecent: 'atualização',
     sortStars: 'estrelas',
     sortName: 'nome',
-    showMore: (count) => `Ver mais (${count})`,
-    showLess: 'Ver menos',
   },
 
   articlesUi: {
@@ -218,6 +218,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       role: 'Estagiário de Engenharia Elétrica',
       company: 'HCC Solar Energy',
       period: 'Fev 2019 — Ago 2019',
+      earlier: true,
       description:
         'Automação da geração de propostas comerciais com VBA e Excel e apoio a projetos de sistemas fotovoltaicos.',
     },
@@ -225,6 +226,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       role: 'PHP Developer',
       company: 'Meta IT Services',
       period: 'Jul 2014 — Set 2014',
+      earlier: true,
       description:
         'Desenvolvimento e manutenção de aplicações web em PHP e MySQL, com melhorias em ambientes SAP via ABAP, em equipe ágil (Scrum/Kanban).',
     },
@@ -232,6 +234,7 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       role: 'Systems Analyst and Developer',
       company: 'WebSeller',
       period: 'Abr 2013 — Jul 2014',
+      earlier: true,
       description:
         'Desenvolvimento de aplicações desktop e web com Delphi, PHP, MySQL e PostgreSQL para sistemas de RH, leilões e faturamento de transporte, incluindo integrações via SOAP.',
     },

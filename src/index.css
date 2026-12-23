@@ -1489,7 +1489,7 @@ ol {
   list-style: none;
 }
 
-.analytics__more {
+.show-more {
   margin-top: 1.25rem;
   font-family: var(--font-body);
   background: none;

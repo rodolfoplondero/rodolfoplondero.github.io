@@ -43,6 +43,8 @@ export default {
     certifications: 'Certifications',
     active: 'active',
     viewDetails: 'View details',
+    showMore: (count) => `Show more (${count})`,
+    showLess: 'Show less',
     close: 'Close',
     contactLead: "Let's talk. You can reach me by email or on social media.",
     rights: 'All rights reserved.',
@@ -65,8 +67,6 @@ export default {
     sortRecent: 'last update',
     sortStars: 'stars',
     sortName: 'name',
-    showMore: (count) => `Show more (${count})`,
-    showLess: 'Show less',
   },
 
   articlesUi: {
@@ -173,6 +173,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
     },
   ],
 
+  // Entries marked `earlier` stay behind the "Show more" button.
   experience: [
     {
       role: 'Senior RPA Engineer',
@@ -220,6 +221,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       role: 'Electrical Engineering Intern',
       company: 'HCC Solar Energy',
       period: 'Feb 2019 — Aug 2019',
+      earlier: true,
       description:
         'Automated the generation of commercial proposals with VBA and Excel, and supported photovoltaic system projects.',
     },
@@ -227,6 +229,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       role: 'PHP Developer',
       company: 'Meta IT Services',
       period: 'Jul 2014 — Sep 2014',
+      earlier: true,
       description:
         'Development and maintenance of web applications in PHP and MySQL, with improvements to SAP environments through ABAP, in an agile team (Scrum/Kanban).',
     },
@@ -234,6 +237,7 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       role: 'Systems Analyst and Developer',
       company: 'WebSeller',
       period: 'Apr 2013 — Jul 2014',
+      earlier: true,
       description:
         'Development of desktop and web applications with Delphi, PHP, MySQL and PostgreSQL for HR, auction and transport billing systems, including SOAP integrations.',
     },
