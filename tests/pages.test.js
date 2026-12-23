@@ -60,7 +60,8 @@ describe('article pages', () => {
       },
     ])
     expect(page.head).toContain('<title>A &lt;/script&gt; &amp; &quot;B&quot; |')
-    expect(page.head.match(/<\/script>/g)).toHaveLength(1)
+    const [, data] = page.head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+    expect(JSON.parse(data).headline).toBe('A </script> & "B"')
   })
 })
 
