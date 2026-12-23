@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150" font-family="Inter, system-ui, sans-serif" font-size="14">
   <text x="0" y="20" style="fill: var(--color-text, #1e293b)">As a business exception</text>
-  <rect x="0" y="30" width="66" height="30" rx="3" style="fill: var(--color-accent, #0052ff)" />
-  <text x="76" y="50" font-weight="600" style="fill: var(--color-text, #1e293b)">1 run</text>
+  <rect class="a-grow" x="0" y="30" width="66" height="30" rx="3" style="--d: 0.2s; fill: var(--color-accent, #0052ff)" />
+  <text class="a-step" x="76" y="50" font-weight="600" style="--d: 0.6s; fill: var(--color-text, #1e293b)">1 run</text>
   <text x="0" y="94" style="fill: var(--color-text, #1e293b)">As a system exception</text>
-  <rect x="0" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #0052ff)" />
-  <rect x="70" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #0052ff)" />
-  <rect x="140" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #0052ff)" />
-  <rect x="210" y="104" width="66" height="30" rx="3" style="fill: var(--color-accent, #0052ff)" />
-  <text x="286" y="124" font-weight="600" style="fill: var(--color-text, #1e293b)">4 runs</text>
+  <rect class="a-grow" x="0" y="104" width="66" height="30" rx="3" style="--d: 1.0s; fill: var(--color-accent, #0052ff)" />
+  <rect class="a-grow" x="70" y="104" width="66" height="30" rx="3" style="--d: 1.4s; fill: var(--color-accent, #0052ff)" />
+  <rect class="a-grow" x="140" y="104" width="66" height="30" rx="3" style="--d: 1.8s; fill: var(--color-accent, #0052ff)" />
+  <rect class="a-grow" x="210" y="104" width="66" height="30" rx="3" style="--d: 2.2s; fill: var(--color-accent, #0052ff)" />
+  <text class="a-step" x="286" y="124" font-weight="600" style="--d: 2.6s; fill: var(--color-text, #1e293b)">4 runs</text>
 </svg>

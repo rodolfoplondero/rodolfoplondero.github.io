@@ -39,6 +39,29 @@ O SVG entra na própria página. Use as cores do tema, com um valor de reserva
 para a prévia no GitHub: `style="fill: var(--color-text, #1e293b)"`. Um
 `viewBox` com cerca de 380 de largura mantém o texto legível no celular.
 
+### Animações
+
+A figura toca quando entra na tela. Marque as partes do SVG com uma classe e
+diga o momento, em segundos, com `--d`:
+
+```
+<rect class="a-step" style="--d: 0.5s; fill: ..." />
+```
+
+| Classe | Efeito |
+| --- | --- |
+| `a-step` | aparece subindo |
+| `a-pop` | aparece com um salto |
+| `a-grow` | cresce da esquerda (barras) |
+| `a-draw` | se desenha; pede `pathLength="1"` no traço |
+| `a-spin` | gira; pede `transform-origin` no centro |
+| `a-nudge` | balança |
+| `a-blink` | pisca (olhos) |
+| `a-travel` | percorre um caminho; pede `offset-path` |
+
+Os movimentos contínuos param sozinhos. Sem JavaScript, na impressão ou para
+quem desativa animações, a figura aparece completa.
+
 ## Rascunhos
 
 Com `draft: true`, o artigo aparece em `npm run dev` e fica fora
