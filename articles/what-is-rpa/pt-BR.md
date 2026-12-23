@@ -62,3 +62,5 @@ As páginas estão em inglês. Parte delas é da própria UiPath, que vende RPA,
 - UiPath Documentation: [Introduction](https://docs.uipath.com/robot/standalone/2023.4/user-guide/introduction) (Robot)
 - UiPath Documentation: [Introduction](https://docs.uipath.com/orchestrator/automation-cloud/latest/user-guide/introduction) (Orchestrator)
 - UiPath Documentation: [Agents and workflows](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-vs-workflows)
+
+Os ícones da UiPath nas figuras vêm do [Apollo](https://github.com/UiPath/apollo-ui), o design system aberto da empresa, sob a [licença MIT](https://github.com/rodolfoplondero/rodolfoplondero.github.io/blob/master/articles/LICENSE-uipath-icons.txt). UiPath é marca da UiPath, Inc., que não revisou nem endossou este artigo.

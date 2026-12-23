@@ -61,3 +61,5 @@ Some of these pages come from UiPath, which sells RPA, so read the comparisons w
 - UiPath Documentation: [Introduction](https://docs.uipath.com/robot/standalone/2023.4/user-guide/introduction) (Robot)
 - UiPath Documentation: [Introduction](https://docs.uipath.com/orchestrator/automation-cloud/latest/user-guide/introduction) (Orchestrator)
 - UiPath Documentation: [Agents and workflows](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/agent-vs-workflows)
+
+The icons in the figures come from [Apollo](https://github.com/UiPath/apollo-ui), UiPath's open-source design system, under the [MIT license](https://github.com/rodolfoplondero/rodolfoplondero.github.io/blob/master/articles/LICENSE-uipath-icons.txt). UiPath is a trademark of UiPath, Inc., which did not review or endorse this article.
