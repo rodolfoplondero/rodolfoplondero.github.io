@@ -11,7 +11,7 @@ export const profile = {
 // The GoatCounter setting "Allow adding visitor counts on your website" must be
 // on, or the counts stay hidden.
 export const analytics = {
-  goatCounterCode: '',
+  goatCounterCode: 'rodolfolondero',
   countPath: 'TOTAL',
 }
 
