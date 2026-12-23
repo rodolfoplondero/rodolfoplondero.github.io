@@ -40,6 +40,25 @@ O SVG entra na própria página. Use as cores do tema, com um valor de reserva
 para a prévia no GitHub: `style="fill: var(--color-text, #1e293b)"`. Um
 `viewBox` com cerca de 380 de largura mantém o texto legível no celular.
 
+### Ícones da UiPath
+
+Para robô, agente, gatilho, pessoa e e-mail, use os ícones oficiais
+do pacote `@uipath/apollo-ui-icons` (`npm pack @uipath/apollo-ui-icons`,
+pasta `dist/static/svg`), licença MIT. Não redesenhe nem mude o traço ou as cores:
+
+```
+<g transform="translate(24 33) scale(2)" style="color: var(--color-text, #1e293b)">
+  <!-- os <path> do ícone, sem alterar -->
+</g>
+```
+
+- Os ícones usam `currentColor`, então só a cor do grupo segue o tema.
+- Copie para o SVG o comentário de licença que as outras figuras têm e, no fim do
+  artigo, a linha de crédito. A licença está em `LICENSE-uipath-icons.txt`.
+- A MIT não cobre marca registrada: não use o logotipo da UiPath nem os ícones de
+  produto (Studio, Orchestrator), que ficam com desenho próprio, e não dê a
+  entender que ela apoia o artigo.
+
 ### Animações
 
 A figura toca quando entra na tela. Marque as partes do SVG com uma classe e
