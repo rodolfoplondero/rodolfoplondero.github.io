@@ -15,9 +15,7 @@ export default function Footer() {
         {profile.name}. {t.ui.rights}
       </p>
       {views && (
-        <p className="queue-tag queue-tag--views">
-          VIEWS: <span className="queue-tag__count">{views}</span>
-        </p>
+        <p>{views} views</p>
       )}
     </footer>
   )

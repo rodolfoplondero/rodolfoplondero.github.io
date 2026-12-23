@@ -36,7 +36,7 @@ Salve como `.svg` na pasta do artigo e use sozinho em um parágrafo:
 ```
 
 O SVG entra na própria página. Use as cores do tema, com um valor de reserva
-para a prévia no GitHub: `style="fill: var(--color-text, #10151c)"`. Um
+para a prévia no GitHub: `style="fill: var(--color-text, #1e293b)"`. Um
 `viewBox` com cerca de 380 de largura mantém o texto legível no celular.
 
 ## Rascunhos

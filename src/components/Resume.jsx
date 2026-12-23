@@ -10,9 +10,6 @@ export default function Resume() {
 
   return (
     <section id="curriculo" className="section">
-      <Reveal as="p" className="queue-tag">
-        QUEUE: {sectionLabel('curriculo').toUpperCase()}
-      </Reveal>
       <Reveal as="h2" className="section__title">
         {sectionLabel('curriculo')}
       </Reveal>
@@ -30,7 +27,7 @@ export default function Resume() {
                 <li key={`${item.role}-${item.company}`} className={isActive ? 'is-active' : ''}>
                   <span className="timeline__period">
                     {item.period}
-                    {isActive && <span className="status-pill status-pill--run">● {t.ui.active}</span>}
+                    {isActive && <span className="status-pill">{t.ui.active}</span>}
                   </span>
                   <strong>{item.role}</strong>
                   <span className="timeline__place">{item.company}</span>

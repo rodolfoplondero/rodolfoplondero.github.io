@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#2563eb"/>
-  <text x="16" y="22" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">RL</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>RPL</title><rect width="512" height="512" rx="112.64" fill="#0A192F"/><g transform="translate(117.508 102.400) scale(0.719438) translate(-455 -363)"><path d="M455 363 H670 C740 363 795 419 795 493 C795 554 761 605 708 628 L840 790 H764 L586 580 H655 C700 580 732 545 732 500 C732 456 700 425 657 425 H520 Z M456 436 L516 492 V732 H637 L688 790 H456 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M538 625 L622 712 H538 Z" fill="#0052FF"/></g></svg>

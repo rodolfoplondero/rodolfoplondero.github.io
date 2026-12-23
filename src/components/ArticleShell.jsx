@@ -1,5 +1,6 @@
 import { profile } from '../data'
 import { LANGUAGES, useLanguage } from '../language'
+import Symbol from './Symbol'
 
 // Frame of the article pages. They are static HTML with no script of their
 // own, so everything here works with plain links.
@@ -10,8 +11,8 @@ export default function ArticleShell({ alternates, children }) {
   return (
     <>
       <header className="article-nav">
-        <a href={home} className="article-nav__brand">
-          {profile.name}
+        <a href={home} className="article-nav__brand" aria-label={profile.name}>
+          <Symbol className="navbar__symbol" />
         </a>
         <nav>
           <a href={`${home}articles/`}>{t.articlesUi.title}</a>

@@ -9,9 +9,6 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section">
-      <Reveal as="p" className="queue-tag">
-        QUEUE: {sectionLabel('skills').toUpperCase()}
-      </Reveal>
       <Reveal as="h2" className="section__title">
         {sectionLabel('skills')}
       </Reveal>
@@ -25,8 +22,8 @@ export default function Skills() {
                 {group.category}
               </h3>
               <ul>
-                {group.items.map((item, j) => (
-                  <li key={item} style={{ '--stagger': j }}>
+                {group.items.map((item) => (
+                  <li key={item}>
                     {item}
                   </li>
                 ))}

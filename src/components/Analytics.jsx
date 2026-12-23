@@ -7,37 +7,14 @@ import { GitHubIcon, StarIcon } from '../icons'
 
 const TOP_LANGUAGES = 8
 
-// Subset of GitHub's linguist colours, matching the SVG cards in the profile
-// repository so the two representations of the same data agree.
-const LANGUAGE_COLOURS = {
-  C: '#555555',
-  'C#': '#178600',
-  CSS: '#563d7c',
-  Dart: '#00B4AB',
-  Go: '#00ADD8',
-  HTML: '#e34c26',
-  Java: '#b07219',
-  JavaScript: '#f1e05a',
-  'Jupyter Notebook': '#DA5B0B',
-  Kotlin: '#A97BFF',
-  Lua: '#000080',
-  MATLAB: '#e16737',
-  PHP: '#4F5D95',
-  PowerShell: '#012456',
-  Python: '#3572A5',
-  Ruby: '#701516',
-  Rust: '#dea584',
-  Shell: '#89e051',
-  TeX: '#3D6117',
-  TypeScript: '#3178c6',
-  'Visual Basic .NET': '#945db7',
-}
+// One accent for the main language and slate shades for the rest, by rank. The
+// bar's tooltips and the legend name each language, so color carries no meaning
+// of its own.
+const SHADES = 6
 
-function colourFor(name) {
-  if (LANGUAGE_COLOURS[name]) return LANGUAGE_COLOURS[name]
-  let hue = 0
-  for (let i = 0; i < name.length; i += 1) hue += name.charCodeAt(i) * (i + 1)
-  return `hsl(${hue % 360}, 55%, 50%)`
+function colourFor(name, languages) {
+  const rank = languages.findIndex((language) => language.name === name)
+  return `var(--shade-${rank === -1 ? SHADES : Math.min(rank + 1, SHADES)})`
 }
 
 const percent = (share) => `${(share * 100).toFixed(1)}%`
@@ -76,9 +53,6 @@ export default function Analytics() {
   // data-dependent body is conditional.
   return (
     <section id="analytics" className="section">
-      <Reveal as="p" className="queue-tag">
-        QUEUE: {sectionLabel('analytics').toUpperCase()}
-      </Reveal>
       <Reveal as="h2" className="section__title">
         {sectionLabel('analytics')}
       </Reveal>
@@ -168,7 +142,7 @@ function AnalyticsBody({
               } ${active && active !== language.name ? 'is-dimmed' : ''}`}
               style={{
                 width: percent(language.share),
-                background: colourFor(language.name),
+                background: colourFor(language.name, languages),
               }}
               onMouseEnter={() => setHovered(language.name)}
               onMouseLeave={() => setHovered(null)}
@@ -200,7 +174,7 @@ function AnalyticsBody({
                 }
                 aria-pressed={selected === language.name}
               >
-                <span className="analytics__dot" style={{ background: colourFor(language.name) }} />
+                <span className="analytics__dot" style={{ background: colourFor(language.name, languages) }} />
                 {language.name}
                 <span className="analytics__share">{percent(language.share)}</span>
               </button>
@@ -250,7 +224,7 @@ function AnalyticsBody({
                       <span className="analytics__repo-lang">
                         <span
                           className="analytics__dot"
-                          style={{ background: colourFor(main[0]) }}
+                          style={{ background: colourFor(main[0], languages) }}
                         />
                         {main[0]}
                       </span>

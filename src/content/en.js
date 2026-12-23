@@ -7,7 +7,7 @@ export default {
       'Senior RPA Engineer specialized in UiPath, C#/.NET and API integrations. Résumé, projects and open-source tools by Rodolfo Londero, based in Brazil.',
   },
 
-  role: 'Senior RPA Engineer | UiPath Specialist',
+  role: 'Senior RPA Engineer · UiPath Specialist',
   tagline:
     'I design and build end-to-end enterprise automation with UiPath, C#/.NET and API integrations, from architecture to production support.',
   location: 'Alegrete, Rio Grande do Sul, Brazil',
