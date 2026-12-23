@@ -27,7 +27,7 @@ npm run format:check  # Prettier (format corrige)
 npm test              # Vitest
 ```
 
-O CI roda as três e o build em cada PR. Outro workflow checa a segurança com
+O CI roda as três e o build em cada PR, e o deploy só publica se elas passarem. Outro workflow checa a segurança com
 `npm audit` e CodeQL, também toda segunda-feira.
 
 ## Artigos
