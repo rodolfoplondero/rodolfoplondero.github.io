@@ -74,6 +74,13 @@ export default {
     updated: 'Atualizado em',
     draft: 'Rascunho',
     writtenBy: 'Escrito por',
+    views: { one: '{count} visualização', other: '{count} visualizações' },
+    reads: { one: '{count} leitura', other: '{count} leituras' },
+    comments: {
+      title: 'Comentários',
+      note: 'Para comentar, entre com sua conta do GitHub.',
+      link: 'Ver no GitHub Discussions',
+    },
     contact: 'Contato',
   },
 

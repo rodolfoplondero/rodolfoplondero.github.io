@@ -20,7 +20,7 @@ npm test          # vitest run
 
 Run lint, `format:check` and tests before pushing: CI fails on any of them, ESLint warnings included. Articles, other Markdown and SVGs are outside Prettier (`.prettierignore`).
 
-**Tests** live in `tests/` and run in Node, without a DOM. They cover what the build does not catch: both content files keeping the same shape, article parsing, the prerendered pages and the redirect script in `index.html`.
+**Tests** live in `tests/` and run in Node, without a DOM. They cover what the build does not catch: both content files keeping the same shape, article parsing, the prerendered pages, the read counter and the redirect script in `index.html`.
 
 ## Architecture
 
@@ -30,7 +30,9 @@ Run lint, `format:check` and tests before pushing: CI fails on any of them, ESLi
 
 **Prerendering.** `npm run build` runs the client build, an SSR build of `src/entry-server.jsx`, then `scripts/prerender.js`, which fills `#root` and the `<head>` tags from `src/seo.js` and writes the sitemap. `src/main.jsx` hydrates that HTML. So the first render must be the same at build time and in the browser: never read `window`, `localStorage` or the current time while rendering. Use an effect, or `useMounted`.
 
-**Articles.** Markdown in `articles/<folder>/<en|pt-BR>.md`, rules in `articles/README.md`. `scripts/articles.js` parses them; `src/entry-server.jsx` renders each page to static HTML that loads the stylesheet and, instead of the app, only the inlined `src/article-motion.js`, which plays the figures, so nothing in `ArticleShell`, `ArticlePage` or `ArticlesIndex` can depend on state or effects. The app gets only their metadata, through the `virtual:articles` module (`scripts/vite-articles.js`), which also serves the pages in `npm run dev`. Drafts appear only in dev. The home section and its nav entry are hidden while a language has no published article.
+**Articles.** Markdown in `articles/<folder>/<en|pt-BR>.md`, rules in `articles/README.md`. `scripts/articles.js` parses them; `src/entry-server.jsx` renders each page to static HTML that loads the stylesheet and, instead of the app, only two inlined scripts, `src/article-motion.js` (plays the figures) and `src/article-engagement.js` (counts and comments), so nothing in `ArticleShell`, `ArticlePage` or `ArticlesIndex` can depend on state or effects. The app gets only their metadata, through the `virtual:articles` module (`scripts/vite-articles.js`), which also serves the pages in `npm run dev`. Drafts appear only in dev. The home section and its nav entry are hidden while a language has no published article.
+
+**Views, reads and comments.** `src/data.js` holds the settings: `analytics.goatCounterCode` (GoatCounter) and `comments` (giscus, stored in this repo's GitHub Discussions). While a value is empty, that feature is left out of the pages. `src/seo.js` adds the GoatCounter script to every page. A read is the event `read<path>`, sent once the end of the text was on screen and the page was visible for 30 seconds. Views, reads and discussions belong to an address, so changing an article's `slug` starts them from zero. `public/giscus-*.css` repeats the brand colors, because the comments live in an iframe.
 
 **Single page, section-per-component.** `src/App.jsx` composes the page top to bottom: `Navbar`, `Hero`, `About`, `Skills`, `Projects`, `Resume`, `Contact`, `Footer`. Each section component renders a `<section id="...">` whose `id` must match the corresponding entry in `sections` in both content files — the navbar's scroll-spy (`IntersectionObserver` over those same ids) and the smooth-scroll anchors both depend on that match.
 

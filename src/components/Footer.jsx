@@ -14,7 +14,9 @@ export default function Footer() {
         © {mounted && `${new Date().getFullYear()} `}
         {profile.name}. {t.ui.rights}
       </p>
-      {views && <p>{views} views</p>}
+      {views && (
+        <p>{t.articlesUi.views[views === '1' ? 'one' : 'other'].replace('{count}', views)}</p>
+      )}
     </footer>
   )
 }
