@@ -1415,6 +1415,13 @@ ul, ol {
   list-style: none;
 }
 
+.analytics__more {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  background: none;
+  cursor: pointer;
+}
+
 .analytics__repos a {
   display: flex;
   flex-direction: column;

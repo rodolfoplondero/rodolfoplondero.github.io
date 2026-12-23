@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Reveal from './Reveal'
 import useGitHubStats from '../hooks/useGitHubStats'
 import { profile } from '../data'
@@ -6,6 +7,7 @@ import { useLanguage } from '../language'
 import { GitHubIcon, StarIcon } from '../icons'
 
 const TOP_LANGUAGES = 8
+const VISIBLE_REPOSITORIES = 5
 
 // One accent for the main language and slate shades for the rest, by rank. The
 // bar's tooltips and the legend name each language, so color carries no meaning
@@ -102,6 +104,17 @@ function AnalyticsBody({
   const { t } = useLanguage()
   const labels = t.analytics
   const totals = data.profile
+  const [expanded, setExpanded] = useState(false)
+  const moreRef = useRef(null)
+  const visible = expanded ? repositories : repositories.slice(0, VISIBLE_REPOSITORIES)
+  const hiddenCount = repositories.length - VISIBLE_REPOSITORIES
+
+  const toggleExpanded = () => {
+    flushSync(() => setExpanded(!expanded))
+    // Collapsing removes the rows above the button, which can leave the visitor
+    // further down the page, so bring the button back into view.
+    if (expanded) moreRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }
 
   return (
     <>
@@ -206,8 +219,8 @@ function AnalyticsBody({
           </label>
         </div>
 
-        <ul className="analytics__repos">
-          {repositories.map((repo) => {
+        <ul className="analytics__repos" id="analytics-repos">
+          {visible.map((repo) => {
             const main = Object.entries(repo.languages ?? {}).sort((a, b) => b[1] - a[1])[0]
             return (
               <li key={repo.name}>
@@ -241,6 +254,19 @@ function AnalyticsBody({
             )
           })}
         </ul>
+
+        {hiddenCount > 0 && (
+          <button
+            ref={moreRef}
+            type="button"
+            className="btn btn--ghost analytics__more"
+            onClick={toggleExpanded}
+            aria-expanded={expanded}
+            aria-controls="analytics-repos"
+          >
+            {expanded ? labels.showLess : labels.showMore(hiddenCount)}
+          </button>
+        )}
       </Reveal>
     </>
   )

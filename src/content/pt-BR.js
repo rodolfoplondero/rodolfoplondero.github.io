@@ -62,6 +62,8 @@ export default {
     sortRecent: 'atualização',
     sortStars: 'estrelas',
     sortName: 'nome',
+    showMore: (count) => `Ver mais (${count})`,
+    showLess: 'Ver menos',
   },
 
   articlesUi: {
