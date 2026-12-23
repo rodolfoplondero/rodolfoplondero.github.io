@@ -1,5 +1,7 @@
 # Artigos
 
+Os próximos temas estão em [PAUTA.md](PAUTA.md).
+
 Cada artigo é uma pasta, com um arquivo por idioma:
 
 ```
