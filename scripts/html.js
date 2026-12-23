@@ -4,11 +4,10 @@ import { readFile } from 'node:fs/promises'
 // few lines that play the figures.
 export async function toArticleTemplate(template, stylesheet = '') {
   const script = await readFile('src/article-motion.js', 'utf8')
-  return fill(
-    template,
-    /<script type="module"[^>]*><\/script>/,
-    stylesheet,
-  ).replace('</body>', () => `  <script>\n${script}    </script>\n  </body>`)
+  return fill(template, /<script type="module"[^>]*><\/script>/, stylesheet).replace(
+    '</body>',
+    () => `  <script>\n${script}    </script>\n  </body>`,
+  )
 }
 
 // Function replacers, so a "$" in the content is never read as a pattern.

@@ -1,7 +1,13 @@
 // Runs after both Vite builds: turns dist/index.html, which has an empty #root,
 // into one complete HTML file per page and language, and writes the sitemap.
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { LANGUAGES, SITE_URL, render, renderArticlePages, renderHomeHead } from '../dist-ssr/entry-server.js'
+import {
+  LANGUAGES,
+  SITE_URL,
+  render,
+  renderArticlePages,
+  renderHomeHead,
+} from '../dist-ssr/entry-server.js'
 import { ARTICLES_DIR, loadArticles } from './articles.js'
 import { fillPage, toArticleTemplate } from './html.js'
 

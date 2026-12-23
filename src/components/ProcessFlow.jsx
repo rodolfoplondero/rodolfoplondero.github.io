@@ -53,7 +53,12 @@ export default function ProcessFlow({ name }) {
           >
             <circle cx={CENTER_X} cy={cy} r={RADIUS} className="process-flow__ring" />
             <circle cx={CENTER_X} cy={cy} r="5" className="process-flow__dot" />
-            <text x={CENTER_X} y={cy + LABEL_OFFSET} textAnchor="middle" className="process-flow__label">
+            <text
+              x={CENTER_X}
+              y={cy + LABEL_OFFSET}
+              textAnchor="middle"
+              className="process-flow__label"
+            >
               {section.label.toUpperCase()}
             </text>
           </a>

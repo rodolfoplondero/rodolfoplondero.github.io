@@ -14,9 +14,13 @@ npm run dev       # start the Vite dev server
 npm run build     # production build to dist/
 npm run preview   # serve the production build locally
 npm run lint      # eslint .
+npm run format    # prettier --write . (format:check only checks)
+npm test          # vitest run
 ```
 
-There is no test suite configured in this repo.
+Run lint, `format:check` and tests before pushing: CI fails on any of them, ESLint warnings included. Articles, other Markdown and SVGs are outside Prettier (`.prettierignore`).
+
+**Tests** live in `tests/` and run in Node, without a DOM. They cover what the build does not catch: both content files keeping the same shape, article parsing, the prerendered pages and the redirect script in `index.html`.
 
 ## Architecture
 
@@ -41,5 +45,7 @@ There is no test suite configured in this repo.
 **GitHub Pages base path.** The repo is named `rodolfoplondero.github.io`, so GitHub treats it as a *user* Pages site served from the domain root (`https://rodolfoplondero.github.io/`) rather than a project subpath — `vite.config.js` has no `base` override. Assets are still referenced relative to `import.meta.env.BASE_URL` rather than hard-coded absolute paths, so the site would keep working unmodified if the repo were ever renamed back to a project-page name.
 
 **Deployment.** `.github/workflows/deploy.yml` builds and publishes to GitHub Pages via `actions/deploy-pages` on push to `master` (or manual `workflow_dispatch`). The repo's Pages source **must** be set to "GitHub Actions" in Settings → Pages — if it's left on the legacy "Deploy from a branch" setting, GitHub's built-in branch-based Pages build also fires on the same push and races with this workflow, non-deterministically serving the raw unbuilt `index.html` instead of the compiled app.
+
+**CI.** `.github/workflows/ci.yml` runs lint, Prettier, tests and the build on every pull request. `deploy.yml` calls it on `master` and publishes only if it passes. `.github/workflows/security.yml` runs `npm audit` (fails from high severity up) and CodeQL on pull requests, on `master` and every Monday; the deploy does not wait for it.
 
 **ESLint flat config gotcha.** `eslint.config.js` includes `eslint-plugin-react`'s recommended rules (not just `react-hooks`/`react-refresh`) specifically because plain `no-unused-vars` does not recognize a component as "used" when it only appears as a JSX tag (`<Foo />`) — without `eslint-plugin-react`, every imported component gets flagged as unused. `dist` is excluded from linting.

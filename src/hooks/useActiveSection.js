@@ -6,9 +6,7 @@ export default function useActiveSection(sections) {
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    const elements = sections
-      .map((section) => document.querySelector(section.href))
-      .filter(Boolean)
+    const elements = sections.map((section) => document.querySelector(section.href)).filter(Boolean)
 
     if (!elements.length) return
 

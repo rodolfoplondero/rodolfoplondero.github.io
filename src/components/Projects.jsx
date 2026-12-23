@@ -7,7 +7,11 @@ import {
   IntegrationHubIllustration,
 } from '../illustrations'
 
-const illustrations = [AutomationGridIllustration, IntegrationHubIllustration, ComponentTreeIllustration]
+const illustrations = [
+  AutomationGridIllustration,
+  IntegrationHubIllustration,
+  ComponentTreeIllustration,
+]
 
 export default function Projects() {
   const { t, sectionLabel } = useLanguage()

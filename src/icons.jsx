@@ -84,7 +84,16 @@ export function GraduationCapIcon(props) {
 
 export function AwardIcon(props) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
       <circle cx="12" cy="8" r="6" />
       <path d="M8.5 13 7 22l5-3 5 3-1.5-9" />
     </svg>

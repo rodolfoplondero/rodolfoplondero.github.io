@@ -78,7 +78,8 @@ function renderHead({ code, path, title, description, type, alternates, data, ex
     ...Object.entries(named).map(([k, v]) => `<meta name="${k}" content="${escapeHtml(v)}" />`),
     `<link rel="canonical" href="${url}" />`,
     ...alternates.map(
-      (other) => `<link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}" />`,
+      (other) =>
+        `<link rel="alternate" hreflang="${other.code}" href="${SITE_URL}${other.path}" />`,
     ),
     `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${fallback.path}" />`,
     ...Object.entries(openGraph).map(
