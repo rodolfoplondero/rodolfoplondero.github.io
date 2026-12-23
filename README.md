@@ -19,6 +19,17 @@ npm run preview
 O build também pré-renderiza uma página HTML por idioma (`/` e `/pt-br/`) e gera
 o `sitemap.xml`. Título, descrição, Open Graph e JSON-LD saem de `src/seo.js`.
 
+## Verificações
+
+```bash
+npm run lint          # ESLint (lint:fix corrige)
+npm run format:check  # Prettier (format corrige)
+npm test              # Vitest
+```
+
+O CI roda as três e o build em cada PR. Outro workflow checa a segurança com
+`npm audit` e CodeQL, também toda segunda-feira.
+
 ## Artigos
 
 Ficam em `articles/`, em Markdown. Veja `articles/README.md`.
