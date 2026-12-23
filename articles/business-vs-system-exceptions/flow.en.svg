@@ -4,30 +4,33 @@
       <path d="M0,0 L8,4 L0,8 z" style="fill: var(--color-text-muted, #64748b)" />
     </marker>
   </defs>
-  <rect x="100" y="8" width="180" height="40" rx="4" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
-  <text x="190" y="33" text-anchor="middle" style="fill: var(--color-text, #1e293b)">Exception</text>
-  <path d="M190,48 V78" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <rect x="60" y="80" width="260" height="60" rx="4" style="fill: var(--color-accent-soft, #ebf1ff); stroke: var(--color-link, #0052ff)" />
-  <text x="190" y="106" text-anchor="middle" style="fill: var(--color-text, #1e293b)">Same item in one minute:</text>
-  <text x="190" y="124" text-anchor="middle" style="fill: var(--color-text, #1e293b)">could the result change?</text>
-  <path d="M120,140 V198" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <path d="M260,140 V198" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <text x="110" y="173" text-anchor="end" font-weight="600" style="fill: var(--color-text, #1e293b)">No</text>
-  <text x="270" y="173" font-weight="600" style="fill: var(--color-text, #1e293b)">Yes</text>
-  <rect x="8" y="200" width="174" height="40" rx="4" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
-  <text x="95" y="225" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="fill: var(--color-text, #1e293b)">BusinessRuleException</text>
-  <rect x="198" y="200" width="174" height="40" rx="4" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
-  <text x="285" y="225" text-anchor="middle" style="fill: var(--color-text, #1e293b)">System exception</text>
-  <path d="M95,240 V268" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <path d="M285,240 V268" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <rect x="8" y="270" width="174" height="56" rx="4" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
-  <text x="95" y="294" text-anchor="middle" style="fill: var(--color-text, #1e293b)">Item marked</text>
-  <text x="95" y="312" text-anchor="middle" style="fill: var(--color-text, #1e293b)">as failed</text>
-  <rect x="198" y="270" width="174" height="56" rx="4" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
-  <text x="285" y="294" text-anchor="middle" style="fill: var(--color-text, #1e293b)">Restart and retry,</text>
-  <text x="285" y="312" text-anchor="middle" style="fill: var(--color-text, #1e293b)">up to the limit</text>
-  <path d="M95,326 V368 H133" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <path d="M285,326 V368 H247" fill="none" marker-end="url(#arrow-flow-en)" style="stroke: var(--color-text-muted, #64748b)" />
-  <rect x="135" y="348" width="110" height="40" rx="4" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
-  <text x="190" y="373" text-anchor="middle" style="fill: var(--color-text, #1e293b)">Next item</text>
+  <circle class="a-travel" r="4.5" style="--d: 3s; offset-path: path('M190,28 V110 H120 V220 H95 V368 H190'); fill: var(--color-link, #0052ff)" opacity="0" />
+  <circle class="a-travel" r="4.5" style="--d: 3s; offset-path: path('M190,28 V110 H260 V220 H285 V368 H190'); fill: var(--color-link, #0052ff)" opacity="0" />
+  <rect class="a-step" x="100" y="8" width="180" height="40" rx="4" style="--d: 0s; fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="190" y="33" text-anchor="middle" style="--d: 0s; fill: var(--color-text, #1e293b)">Exception</text>
+  <path class="a-step" d="M190,48 V78" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 0.25s; stroke: var(--color-text-muted, #64748b)" />
+  <rect class="a-step" x="60" y="80" width="260" height="60" rx="4" style="--d: 0.5s; fill: var(--color-bg, #ffffff)" />
+  <rect class="a-step" x="60" y="80" width="260" height="60" rx="4" style="--d: 0.5s; fill: var(--color-accent-soft, #ebf1ff); stroke: var(--color-link, #0052ff)" />
+  <text class="a-step" x="190" y="106" text-anchor="middle" style="--d: 0.5s; fill: var(--color-text, #1e293b)">Same item in one minute:</text>
+  <text class="a-step" x="190" y="124" text-anchor="middle" style="--d: 0.5s; fill: var(--color-text, #1e293b)">could the result change?</text>
+  <path class="a-step" d="M120,140 V198" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 0.9s; stroke: var(--color-text-muted, #64748b)" />
+  <path class="a-step" d="M260,140 V198" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 0.9s; stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="110" y="173" text-anchor="end" font-weight="600" style="--d: 0.9s; fill: var(--color-text, #1e293b)">No</text>
+  <text class="a-step" x="270" y="173" font-weight="600" style="--d: 0.9s; fill: var(--color-text, #1e293b)">Yes</text>
+  <rect class="a-step" x="8" y="200" width="174" height="40" rx="4" style="--d: 1.2s; fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="95" y="225" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="--d: 1.2s; fill: var(--color-text, #1e293b)">BusinessRuleException</text>
+  <rect class="a-step" x="198" y="200" width="174" height="40" rx="4" style="--d: 1.2s; fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="285" y="225" text-anchor="middle" style="--d: 1.2s; fill: var(--color-text, #1e293b)">System exception</text>
+  <path class="a-step" d="M95,240 V268" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 1.55s; stroke: var(--color-text-muted, #64748b)" />
+  <path class="a-step" d="M285,240 V268" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 1.55s; stroke: var(--color-text-muted, #64748b)" />
+  <rect class="a-step" x="8" y="270" width="174" height="56" rx="4" style="--d: 1.8s; fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="95" y="294" text-anchor="middle" style="--d: 1.8s; fill: var(--color-text, #1e293b)">Item marked</text>
+  <text class="a-step" x="95" y="312" text-anchor="middle" style="--d: 1.8s; fill: var(--color-text, #1e293b)">as failed</text>
+  <rect class="a-step" x="198" y="270" width="174" height="56" rx="4" style="--d: 1.8s; fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="285" y="294" text-anchor="middle" style="--d: 1.8s; fill: var(--color-text, #1e293b)">Restart and retry,</text>
+  <text class="a-step" x="285" y="312" text-anchor="middle" style="--d: 1.8s; fill: var(--color-text, #1e293b)">up to the limit</text>
+  <path class="a-step" d="M95,326 V368 H133" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 2.15s; stroke: var(--color-text-muted, #64748b)" />
+  <path class="a-step" d="M285,326 V368 H247" fill="none" marker-end="url(#arrow-flow-en)" style="--d: 2.15s; stroke: var(--color-text-muted, #64748b)" />
+  <rect class="a-step" x="135" y="348" width="110" height="40" rx="4" style="--d: 2.4s; fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-step" x="190" y="373" text-anchor="middle" style="--d: 2.4s; fill: var(--color-text, #1e293b)">Next item</text>
 </svg>

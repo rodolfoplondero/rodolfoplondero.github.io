@@ -3,11 +3,10 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { LANGUAGES, SITE_URL, render, renderArticlePages, renderHomeHead } from '../dist-ssr/entry-server.js'
 import { ARTICLES_DIR, loadArticles } from './articles.js'
-import { fill, fillPage } from './html.js'
+import { fillPage, toArticleTemplate } from './html.js'
 
 const template = await readFile('dist/index.html', 'utf8')
-// Article pages are plain HTML: they keep the styles and drop the app.
-const articleTemplate = fill(template, /<script type="module"[^>]*><\/script>/, '')
+const articleTemplate = await toArticleTemplate(template)
 
 async function writePage(source, page) {
   await mkdir(`dist${page.path}`, { recursive: true })

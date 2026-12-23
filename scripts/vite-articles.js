@@ -2,7 +2,7 @@ import { createReadStream, existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { ARTICLES_DIR, loadArticles } from './articles.js'
-import { fill, fillPage } from './html.js'
+import { fillPage, toArticleTemplate } from './html.js'
 
 const ID = 'virtual:articles'
 
@@ -48,9 +48,8 @@ export default function articlesPlugin() {
             .renderArticlePages(await loadArticles({ includeDrafts: true }))
             .find(({ path }) => path === pathname)
           if (!page) return next()
-          const template = fill(
+          const template = await toArticleTemplate(
             await readFile('index.html', 'utf8'),
-            /<script type="module"[^>]*><\/script>/,
             '<link rel="stylesheet" href="/src/index.css" />',
           )
           res.setHeader('Content-Type', 'text/html')
