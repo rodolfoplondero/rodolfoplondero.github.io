@@ -65,6 +65,8 @@ export default {
     sortRecent: 'last update',
     sortStars: 'stars',
     sortName: 'name',
+    showMore: (count) => `Show more (${count})`,
+    showLess: 'Show less',
   },
 
   articlesUi: {
