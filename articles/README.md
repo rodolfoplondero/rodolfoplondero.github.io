@@ -23,7 +23,7 @@ draft: true
 ```
 
 - `slug: outro-endereco` (opcional) troca o fim da URL só naquele idioma.
-  Depois de publicar, não troque: visualizações, leituras e comentários são do endereço.
+  Depois de publicar, não troque: visualizações, leituras e notas são do endereço.
 - `updated: 2027-01-10` (opcional) mostra a data de revisão.
 - Comece as seções do texto em `##`; o título da página já é o `h1`.
 - Blocos de código aceitam a linguagem: `vbnet`, `csharp`, `json`, `xml`, `python`, `sql`...

@@ -76,10 +76,15 @@ export default {
     writtenBy: 'Escrito por',
     views: { one: '{count} visualização', other: '{count} visualizações' },
     reads: { one: '{count} leitura', other: '{count} leituras' },
-    comments: {
-      title: 'Comentários',
-      note: 'Para comentar, entre com sua conta do GitHub.',
-      link: 'Ver no GitHub Discussions',
+    rating: {
+      title: 'Avalie este artigo',
+      stars: ['1 estrela', '2 estrelas', '3 estrelas', '4 estrelas', '5 estrelas'],
+      average: {
+        one: 'Média {average} de 5 · {count} avaliação',
+        other: 'Média {average} de 5 · {count} avaliações',
+      },
+      thanks: 'Obrigado! Sua nota: {stars} de 5.',
+      failed: 'Não foi possível enviar. Um bloqueador de anúncios pode ter impedido.',
     },
     contact: 'Contato',
   },

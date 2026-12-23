@@ -12,17 +12,6 @@ export const profile = {
 // on, or the counts stay hidden.
 export const analytics = {
   goatCounterCode: 'rodolfolondero',
-  countPath: 'TOTAL',
-}
-
-// Comments on the articles, stored in this repository's GitHub Discussions by
-// https://giscus.app, which shows the ids. While categoryId is empty, the
-// articles have no comments section.
-export const comments = {
-  repo: 'rodolfoplondero/rodolfoplondero.github.io',
-  repoId: 'R_kgDODKGZZw',
-  category: 'Announcements',
-  categoryId: '',
 }
 
 // Google Docs exports the current version of the document as a PDF, so editing

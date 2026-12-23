@@ -1,89 +1,164 @@
 // Inlined into the article pages, after article-motion.js. Shows the view and
-// read counts, reports a read, and loads the comments when they come near.
-// Each part does nothing while its service is not set up in src/data.js.
+// read counts, reports a read, and runs the star rating. All of it goes through
+// GoatCounter, and nothing happens while its code is not set in src/data.js.
 ;(function () {
   var READ_SECONDS = 30
-  // Back from the GitHub login, the address holds the visitor's giscus session.
-  // It must not reach GoatCounter, which records the query string.
-  var isLoginReturn = new URLSearchParams(location.search).has('giscus')
+  var counter = document.querySelector('script[data-goatcounter]')
+  if (!counter) return
 
-  function whenVisible(element, margin, run) {
+  function whenVisible(element, run) {
     if (!('IntersectionObserver' in window)) return run()
-    var observer = new IntersectionObserver(
-      function (entries) {
-        if (
-          !entries.some(function (entry) {
-            return entry.isIntersecting
-          })
-        )
-          return
-        observer.disconnect()
-        run()
-      },
-      { rootMargin: margin },
-    )
+    var observer = new IntersectionObserver(function (entries) {
+      if (
+        !entries.some(function (entry) {
+          return entry.isIntersecting
+        })
+      )
+        return
+      observer.disconnect()
+      run()
+    })
     observer.observe(element)
   }
 
-  function showCount(element, endpoint) {
-    // GoatCounter answers 404 until the first visit; the count stays hidden.
-    fetch(endpoint + 'er/' + encodeURIComponent(element.dataset.countPath) + '.json')
+  // Resolves to the formatted count, or null. GoatCounter answers 404 while a
+  // path has no visit.
+  function fetchCount(path) {
+    var url = counter.dataset.goatcounter + 'er/' + encodeURIComponent(path) + '.json'
+    return fetch(url)
       .then(function (response) {
         return response.ok ? response.json() : null
       })
       .then(function (data) {
-        if (!data || !data.count) return
-        var label = data.count === '1' ? element.dataset.one : element.dataset.other
-        // The no-break space keeps the number and its word on one line.
-        element.textContent = ' · ' + label.replace('{count} ', data.count + '\u00a0')
-        element.hidden = false
+        return data && data.count !== '0' ? data.count : null
       })
-      .catch(function () {})
+      .catch(function () {
+        return null
+      })
   }
+
+  // The no-break space keeps the number and its word on one line.
+  function label(element, count) {
+    var text = count === '1' ? element.dataset.one : element.dataset.other
+    return text.replace('{count} ', count + '\u00a0')
+  }
+
+  // False when an ad blocker stopped the script or GoatCounter would ignore
+  // the event, as it does on localhost.
+  function sendEvent(path) {
+    var goatcounter = window.goatcounter
+    if (!goatcounter || !goatcounter.count || goatcounter.filter()) return false
+    goatcounter.count({ path: path, title: document.title, event: true })
+    return true
+  }
+
+  document.querySelectorAll('[data-count-path]').forEach(function (element) {
+    fetchCount(element.dataset.countPath).then(function (count) {
+      if (!count) return
+      element.textContent = ' · ' + label(element, count)
+      element.hidden = false
+    })
+  })
 
   // A read: the end of the text was on screen and the page was visible for
   // READ_SECONDS. GoatCounter ignores repeats from the same visit.
   function trackRead(path) {
     var seconds = 0
     var reachedEnd = false
-    whenVisible(document.querySelector('.prose').lastElementChild, '0px', function () {
+    whenVisible(document.querySelector('.prose').lastElementChild, function () {
       reachedEnd = true
     })
     var timer = setInterval(function () {
       if (document.visibilityState === 'visible') seconds++
       if (!reachedEnd || seconds < READ_SECONDS) return
       clearInterval(timer)
-      // Absent when an ad blocker stopped the script.
-      if (window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: path, title: document.title, event: true })
+      sendEvent(path)
     }, 1000)
   }
 
-  var counter = document.querySelector('script[data-goatcounter]')
   var reads = document.querySelector('[data-read-event]')
-  if (counter) {
-    document.querySelectorAll('[data-count-path]').forEach(function (element) {
-      showCount(element, counter.dataset.goatcounter)
+  if (reads) trackRead(reads.dataset.countPath)
+
+  // The vote is remembered in the browser, so each one votes once per article.
+  function startRating(rating) {
+    var path = rating.dataset.path
+    var key = 'rating:' + path
+    var buttons = Array.from(rating.querySelectorAll('button'))
+    var average = rating.querySelector('.article-rating__average')
+    var status = rating.querySelector('.article-rating__status')
+    var votes = null
+    var vote = 0
+    try {
+      vote = Number(localStorage.getItem(key)) || 0
+    } catch {
+      // Storage can be blocked; the vote is just not remembered.
+    }
+
+    function showVote() {
+      rating.classList.toggle('is-rated', vote > 0)
+      buttons.forEach(function (button, index) {
+        button.classList.toggle('is-on', index < vote)
+        button.setAttribute('aria-pressed', String(index + 1 === vote))
+        button.setAttribute('aria-disabled', String(vote > 0))
+      })
+      if (vote) status.textContent = rating.dataset.thanks.replace('{stars}', vote)
+    }
+
+    function showAverage() {
+      if (!votes) return
+      var total = 0
+      var sum = 0
+      votes.forEach(function (count, index) {
+        total += count
+        sum += count * (index + 1)
+      })
+      if (!total) return
+      var mean = (sum / total).toLocaleString(document.documentElement.lang, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      })
+      average.textContent = label(rating, String(total)).replace('{average}', mean)
+    }
+
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () {
+        if (vote) return
+        if (!sendEvent('rating-' + (index + 1) + path)) {
+          status.textContent = rating.dataset.failed
+          return
+        }
+        vote = index + 1
+        try {
+          localStorage.setItem(key, vote)
+        } catch {
+          // Not remembered.
+        }
+        // GoatCounter takes hours to show it, so it is added here.
+        if (votes) votes[index]++
+        showVote()
+        showAverage()
+      })
     })
-    if (isLoginReturn) window.goatcounter = { no_onload: true }
-    else if (reads) trackRead(reads.dataset.countPath)
+
+    showVote()
+    rating.hidden = false
+    whenVisible(rating, function () {
+      var mine = vote
+      Promise.all(
+        buttons.map(function (_, index) {
+          return fetchCount('rating-' + (index + 1) + path)
+        }),
+      ).then(function (counts) {
+        votes = counts.map(function (count) {
+          return count ? Number(count.replace(/\D/g, '')) : 0
+        })
+        // Voted while the counts were on their way.
+        if (vote && vote !== mine) votes[vote - 1]++
+        showAverage()
+      })
+    })
   }
 
-  function loadComments() {
-    var script = document.createElement('script')
-    Object.assign(script.dataset, comments.dataset)
-    var theme = document.documentElement.dataset.theme
-    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    script.dataset.theme = location.origin + '/giscus-' + theme + '.css'
-    script.src = 'https://giscus.app/client.js'
-    script.crossOrigin = 'anonymous'
-    script.async = true
-    document.body.appendChild(script)
-  }
-
-  var comments = document.querySelector('.giscus')
-  if (comments) {
-    if (isLoginReturn) loadComments()
-    else whenVisible(comments, '600px', loadComments)
-  }
+  var rating = document.querySelector('.article-rating')
+  if (rating) startRating(rating)
 })()

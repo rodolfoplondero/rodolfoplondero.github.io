@@ -1,6 +1,6 @@
 import { useLanguage } from '../language'
 import { formatDate } from '../formatDate'
-import ArticleComments from './ArticleComments'
+import ArticleRating from './ArticleRating'
 import ArticleShell from './ArticleShell'
 
 export default function ArticlePage({ article, alternates }) {
@@ -52,7 +52,7 @@ export default function ArticlePage({ article, alternates }) {
         {/* Written by the site's owner in articles/, never by a visitor. */}
         <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
       </article>
-      <ArticleComments />
+      <ArticleRating path={article.path} />
     </ArticleShell>
   )
 }

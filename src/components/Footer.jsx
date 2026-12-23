@@ -1,12 +1,13 @@
 import { profile, analytics } from '../data'
-import { useLanguage } from '../language'
+import { findLanguage, useLanguage } from '../language'
 import useMounted from '../hooks/useMounted'
 import useViewCount from '../hooks/useViewCount'
 
 export default function Footer() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
   const mounted = useMounted()
-  const views = useViewCount(analytics.goatCounterCode, analytics.countPath)
+  // Of this page. GoatCounter's site total would include the reads and ratings.
+  const views = useViewCount(analytics.goatCounterCode, findLanguage(language).path)
 
   return (
     <footer className="footer">
