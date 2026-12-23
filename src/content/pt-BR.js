@@ -125,6 +125,55 @@ export default {
         text: 'Preencha todos os campos com valores a partir de zero. O percentual vai até 100.',
       },
     },
+    classifier: {
+      title: 'Classificador: exceção de negócio ou de sistema?',
+      intro: 'As respostas marcadas são as de uma nota sem número. Troque pelas do seu erro.',
+      questions: {
+        retry: {
+          label: 'Se o robô repetir o mesmo item agora, pode dar certo?',
+          options: { no: 'Não', yes: 'Sim', unsure: 'Não sei' },
+        },
+        others: {
+          label: 'Os outros itens estão passando?',
+          options: { yes: 'Sim', no: 'Não, param no mesmo erro' },
+        },
+        saved: {
+          label: 'O robô pode ter gravado algo antes de parar?',
+          options: { no: 'Não', yes: 'Sim, ou não sei' },
+        },
+      },
+      results: { again: 'O robô deve repetir?', owner: 'Quem resolve' },
+      outcomes: {
+        business: {
+          title: 'Exceção de negócio',
+          text: 'Lance uma BusinessRuleException que diga o que corrigir. O robô segue para o próximo item.',
+          saved: 'Diga também o que já foi gravado, para ninguém lançar em dobro.',
+          again: 'Não',
+          owner: 'Quem cuida do dado',
+        },
+        system: {
+          title: 'Exceção de sistema',
+          text: 'Deixe o erro subir. O REFramework reinicia as aplicações e tenta de novo, até o limite.',
+          saved: 'Antes de repetir, o robô precisa conferir se o item já foi gravado.',
+          again: 'Sim, até o limite',
+          owner: 'Ninguém, se a nova tentativa passar',
+        },
+        unsure: {
+          title: 'Exceção de sistema, por enquanto',
+          text: 'Repetir à toa custa alguns minutos. Desistir cedo deixa para trás um item que podia passar. Se o log mostrar sempre o mesmo dado errado, crie uma validação e lance uma BusinessRuleException.',
+          saved: 'Antes de repetir, o robô precisa conferir se o item já foi gravado.',
+          again: 'Sim, até o limite',
+          owner: 'Quem cuida do robô, se continuar falhando',
+        },
+        everyItem: {
+          title: 'Exceção de sistema, e pare o robô',
+          text: 'O problema não está no item. Procure o que todos têm em comum: senha, acesso, tela ou arquivo de entrada. Com um limite de erros seguidos, o robô para sozinho.',
+          saved: 'Antes de rodar de novo, confira se os itens que falharam já foram gravados.',
+          again: 'Só depois de corrigir a causa',
+          owner: 'Quem cuida do robô ou do sistema',
+        },
+      },
+    },
     contact: 'Contato',
   },
 

@@ -11,12 +11,12 @@ export default function RpaCalculator() {
 
   return (
     <section
-      className="rpa-calculator"
+      className="article-tool rpa-calculator"
       aria-label={title}
       hidden
       data-labels={JSON.stringify(labels)}
     >
-      <p className="rpa-calculator__intro">{intro}</p>
+      <p className="article-tool__intro">{intro}</p>
       <div className="rpa-calculator__fields">
         {FIELDS.map((name) => (
           <label key={name}>
@@ -34,11 +34,11 @@ export default function RpaCalculator() {
           </label>
         ))}
       </div>
-      <div className="rpa-calculator__verdict" role="status">
+      <div className="article-tool__verdict" role="status">
         <p data-verdict />
         <p data-advice />
       </div>
-      <dl className="rpa-calculator__results">
+      <dl className="article-tool__results">
         {RESULTS.map((name) => (
           <div key={name}>
             <dt>{results[name]}</dt>
