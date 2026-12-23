@@ -31,7 +31,10 @@ export function renderArticlePages(articles) {
       code,
       path,
       alternates: lists,
-      lastModified: own.map(({ date, updated }) => updated ?? date).sort().at(-1),
+      lastModified: own
+        .map(({ date, updated }) => updated ?? date)
+        .sort()
+        .at(-1),
       head: renderArticlesIndexHead(code, path, lists),
       body: renderToStaticMarkup(
         withLanguage(code, <ArticlesIndex articles={own} alternates={lists} />),
@@ -50,10 +53,7 @@ export function renderArticlePages(articles) {
         lastModified: article.updated ?? article.date,
         head: renderArticleHead(article, alternates),
         body: renderToStaticMarkup(
-          withLanguage(
-            article.language,
-            <ArticlePage article={article} alternates={alternates} />,
-          ),
+          withLanguage(article.language, <ArticlePage article={article} alternates={alternates} />),
         ),
       }
     }),

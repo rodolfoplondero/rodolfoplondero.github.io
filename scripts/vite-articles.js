@@ -39,7 +39,11 @@ export default function articlesPlugin() {
         if (!/^\/(pt-br\/)?articles\//.test(pathname)) return next()
         try {
           const asset = resolve(`.${decodeURIComponent(pathname)}`)
-          if (asset.startsWith(folder) && /\.(png|jpe?g|gif|svg|webp)$/i.test(asset) && existsSync(asset)) {
+          if (
+            asset.startsWith(folder) &&
+            /\.(png|jpe?g|gif|svg|webp)$/i.test(asset) &&
+            existsSync(asset)
+          ) {
             if (asset.endsWith('.svg')) res.setHeader('Content-Type', 'image/svg+xml')
             return createReadStream(asset).pipe(res)
           }

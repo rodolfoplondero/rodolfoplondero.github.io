@@ -43,7 +43,9 @@ export default function ExperienceDialog({ item, onClose }) {
     >
       <div className="dialog__body">
         <p className="dialog__period">{item.period}</p>
-        <h3 id="experience-dialog-title" ref={titleRef} tabIndex={-1}>{item.role}</h3>
+        <h3 id="experience-dialog-title" ref={titleRef} tabIndex={-1}>
+          {item.role}
+        </h3>
         <p className="dialog__place">
           {item.company} · {item.context}
         </p>

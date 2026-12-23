@@ -14,9 +14,7 @@ export default function Footer() {
         © {mounted && `${new Date().getFullYear()} `}
         {profile.name}. {t.ui.rights}
       </p>
-      {views && (
-        <p>{views} views</p>
-      )}
+      {views && <p>{views} views</p>}
     </footer>
   )
 }

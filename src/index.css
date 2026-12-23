@@ -124,10 +124,14 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   line-height: 1.65;
-  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
   line-height: 1.15;
   margin: 0 0 0.5rem;
@@ -153,7 +157,8 @@ button:focus-visible {
   border-radius: 4px;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -182,7 +187,9 @@ ul, ol {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
 }
 
 .reveal.is-visible {
@@ -221,7 +228,10 @@ ul, ol {
   z-index: 20;
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+  transition:
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    backdrop-filter 0.3s var(--ease);
 }
 
 .navbar.is-scrolled {
@@ -245,7 +255,10 @@ ul, ol {
 }
 
 @keyframes nav-in {
-  to { opacity: 1; transform: translateY(0); }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .navbar__brand,
@@ -367,7 +380,9 @@ ul, ol {
   height: 14px;
   border-radius: 2px;
   background: var(--color-text-muted);
-  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s var(--ease);
 }
 
 .theme-switch[aria-checked='true'] .theme-switch__thumb {
@@ -444,7 +459,9 @@ ul, ol {
 
 /* Moves by exactly one step of the pattern, so the loop has no visible jump. */
 @keyframes dots {
-  to { background-position: 26px 26px; }
+  to {
+    background-position: 26px 26px;
+  }
 }
 
 .hero__motif polygon {
@@ -457,7 +474,9 @@ ul, ol {
 }
 
 @keyframes motif-in {
-  to { transform: translateX(0); }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .typed {
@@ -479,20 +498,27 @@ ul, ol {
   left: 0;
   width: 2px;
   background: var(--color-link);
-  animation: caret-move 1.8s steps(var(--type-chars), end) 0.4s forwards,
+  animation:
+    caret-move 1.8s steps(var(--type-chars), end) 0.4s forwards,
     caret-blink 0.9s step-end infinite;
 }
 
 @keyframes type {
-  to { clip-path: inset(0 0 0 0); }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes caret-move {
-  to { left: 100%; }
+  to {
+    left: 100%;
+  }
 }
 
 @keyframes caret-blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero__content > * {
@@ -501,13 +527,24 @@ ul, ol {
   animation: rise 0.8s var(--ease) forwards;
 }
 
-.hero h1 { animation-delay: 0.15s; }
-.hero__tagline { animation-delay: 0.2s; }
-.hero__actions { animation-delay: 0.3s; }
-.hero__social { animation-delay: 0.4s; }
+.hero h1 {
+  animation-delay: 0.15s;
+}
+.hero__tagline {
+  animation-delay: 0.2s;
+}
+.hero__actions {
+  animation-delay: 0.3s;
+}
+.hero__social {
+  animation-delay: 0.4s;
+}
 
 @keyframes rise {
-  to { opacity: 1; transform: translateY(0); }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .overline {
@@ -578,7 +615,9 @@ ul, ol {
 }
 
 @keyframes fade-in {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (min-width: 640px) {
@@ -599,7 +638,9 @@ ul, ol {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 0.75rem 0;
-    transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+    transition:
+      background 0.3s var(--ease),
+      border-color 0.3s var(--ease);
     opacity: 0;
     animation: fade-in 0.8s var(--ease) 0.6s forwards;
   }
@@ -696,7 +737,10 @@ ul, ol {
 
 .process-flow__node .process-flow__ring,
 .process-flow__node .process-flow__dot {
-  transition: stroke 0.25s var(--ease), fill 0.25s var(--ease), transform 0.25s var(--ease);
+  transition:
+    stroke 0.25s var(--ease),
+    fill 0.25s var(--ease),
+    transform 0.25s var(--ease);
   transform-origin: center;
   transform-box: fill-box;
 }
@@ -732,8 +776,13 @@ ul, ol {
 }
 
 @keyframes pulse-ring {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
 
 /* Buttons */
@@ -746,7 +795,11 @@ ul, ol {
   font-weight: 600;
   font-size: 0.95rem;
   border: 1px solid transparent;
-  transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
 }
 
 .btn:hover {
@@ -821,7 +874,9 @@ ul, ol {
   border-radius: var(--radius-sm);
   padding: 0.25rem 0.75rem;
   font-size: 0.85rem;
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition:
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
 
 .skills__group.is-visible li {
@@ -834,7 +889,10 @@ ul, ol {
 }
 
 @keyframes chip-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* Projects */
@@ -854,7 +912,10 @@ ul, ol {
 }
 
 .project-card.reveal.is-visible {
-  transition: opacity 0.7s var(--ease), transform 0.4s var(--ease), border-color 0.3s var(--ease),
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.4s var(--ease),
+    border-color 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
 
@@ -1006,7 +1067,10 @@ ul, ol {
 }
 
 @keyframes pulse-dot {
-  50% { opacity: 0.3; transform: scale(0.7); }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
 }
 
 .timeline__period {
@@ -1041,7 +1105,9 @@ ul, ol {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-text);
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
 
 .timeline__more:hover {
@@ -1078,7 +1144,10 @@ ul, ol {
 .dialog,
 .dialog::backdrop {
   opacity: 0;
-  transition: opacity 0.25s ease, transform 0.25s var(--ease), overlay 0.25s allow-discrete,
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s var(--ease),
+    overlay 0.25s allow-discrete,
     display 0.25s allow-discrete;
 }
 
@@ -1268,7 +1337,9 @@ ul, ol {
   padding: 0;
   border: 0;
   cursor: pointer;
-  transition: opacity 0.2s var(--ease), filter 0.2s var(--ease);
+  transition:
+    opacity 0.2s var(--ease),
+    filter 0.2s var(--ease);
 }
 
 .analytics__segment.is-dimmed {
@@ -1335,7 +1406,9 @@ ul, ol {
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
 }
 
 .analytics__legend button:hover,
@@ -1433,7 +1506,9 @@ ul, ol {
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
 }
 
 .analytics__repos a:hover {
@@ -1773,39 +1848,75 @@ ul, ol {
 }
 
 @keyframes a-step {
-  from { opacity: 0; translate: 0 10px; }
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
 }
 
 @keyframes a-pop {
-  from { opacity: 0; scale: 0.2; }
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
 }
 
 @keyframes a-grow {
-  from { opacity: 0; scale: 0 1; }
-  1% { opacity: 1; }
+  from {
+    opacity: 0;
+    scale: 0 1;
+  }
+  1% {
+    opacity: 1;
+  }
 }
 
 @keyframes a-draw {
-  from { opacity: 0; stroke-dashoffset: 1; }
-  1% { opacity: 1; }
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
 }
 
 @keyframes a-spin {
-  to { rotate: 360deg; }
+  to {
+    rotate: 360deg;
+  }
 }
 
 @keyframes a-nudge {
-  25% { translate: -1.5px 0; }
-  75% { translate: 1.5px 0; }
+  25% {
+    translate: -1.5px 0;
+  }
+  75% {
+    translate: 1.5px 0;
+  }
 }
 
 @keyframes a-blink {
-  0%, 92%, 100% { scale: 1; }
-  96% { scale: 1 0.1; }
+  0%,
+  92%,
+  100% {
+    scale: 1;
+  }
+  96% {
+    scale: 1 0.1;
+  }
 }
 
 @keyframes a-travel {
-  from { offset-distance: 0%; opacity: 1; }
-  95% { opacity: 1; }
-  to { offset-distance: 100%; opacity: 0; }
+  from {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
 }

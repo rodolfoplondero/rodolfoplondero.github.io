@@ -52,14 +52,7 @@ export function IntegrationHubIllustration(props) {
   return (
     <svg viewBox="0 0 320 180" className="project-illustration" aria-hidden="true" {...props}>
       {nodes.map((node, i) => (
-        <line
-          key={`line-${i}`}
-          x1={hub.x}
-          y1={hub.y}
-          x2={node.x}
-          y2={node.y}
-          className="pi-line"
-        />
+        <line key={`line-${i}`} x1={hub.x} y1={hub.y} x2={node.x} y2={node.y} className="pi-line" />
       ))}
       <circle cx={hub.x} cy={hub.y} r={18} className="pi-hub" />
       {nodes.map((node, i) => (
@@ -111,7 +104,14 @@ export function ComponentTreeIllustration(props) {
           />
         )
       })}
-      <rect x={root.x} y={root.y} width={root.width} height={root.height} rx={5} className="pi-hub" />
+      <rect
+        x={root.x}
+        y={root.y}
+        width={root.width}
+        height={root.height}
+        rx={5}
+        className="pi-hub"
+      />
       {children.map((child, i) => (
         <rect
           key={`child-${i}`}

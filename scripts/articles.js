@@ -11,7 +11,10 @@ export const ARTICLES_DIR = 'articles'
 
 // Kept here and not imported from src/language.js, which itself imports the
 // article list. The prefixes must match the paths there.
-const LANGUAGE_FILES = { en: { file: 'en.md', prefix: '/' }, 'pt-BR': { file: 'pt-BR.md', prefix: '/pt-br/' } }
+const LANGUAGE_FILES = {
+  en: { file: 'en.md', prefix: '/' },
+  'pt-BR': { file: 'pt-BR.md', prefix: '/pt-br/' },
+}
 const REQUIRED = ['title', 'description', 'date']
 const WORDS_PER_MINUTE = 200
 
@@ -71,7 +74,8 @@ function toHtml(markdown, folder) {
 
 function parseFile(source, file) {
   const match = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
-  if (!match) throw new Error(`${file}: the file must start with a front matter block between "---" lines`)
+  if (!match)
+    throw new Error(`${file}: the file must start with a front matter block between "---" lines`)
   const data = {}
   for (const line of match[1].split('\n').filter((l) => l.trim() && !l.startsWith('#'))) {
     const at = line.indexOf(':')
@@ -107,7 +111,10 @@ export async function loadArticles({ includeDrafts = false } = {}) {
         description: data.description,
         date: data.date,
         updated: data.updated || null,
-        tags: (data.tags || '').split(',').map((tag) => tag.trim()).filter(Boolean),
+        tags: (data.tags || '')
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean),
         minutes: Math.max(1, Math.round(body.split(/\s+/).length / WORDS_PER_MINUTE)),
         isDraft,
         html: toHtml(body, folder),

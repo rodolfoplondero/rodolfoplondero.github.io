@@ -28,10 +28,7 @@ export default function Analytics() {
   const [hovered, setHovered] = useState(null)
   const [sort, setSort] = useState('recent')
 
-  const languages = useMemo(
-    () => (data?.languages ?? []).slice(0, TOP_LANGUAGES),
-    [data],
-  )
+  const languages = useMemo(() => (data?.languages ?? []).slice(0, TOP_LANGUAGES), [data])
 
   const repositories = useMemo(() => {
     const all = data?.repositories ?? []
@@ -187,7 +184,10 @@ function AnalyticsBody({
                 }
                 aria-pressed={selected === language.name}
               >
-                <span className="analytics__dot" style={{ background: colourFor(language.name, languages) }} />
+                <span
+                  className="analytics__dot"
+                  style={{ background: colourFor(language.name, languages) }}
+                />
                 {language.name}
                 <span className="analytics__share">{percent(language.share)}</span>
               </button>
@@ -199,9 +199,12 @@ function AnalyticsBody({
           <p className="analytics__filter" aria-live="polite">
             {selected ? (
               <>
-                {labels.filtered(repositories.length)}{' '}
-                <strong>{selected}</strong>
-                <button type="button" className="analytics__clear" onClick={() => setSelected(null)}>
+                {labels.filtered(repositories.length)} <strong>{selected}</strong>
+                <button
+                  type="button"
+                  className="analytics__clear"
+                  onClick={() => setSelected(null)}
+                >
                   {labels.clear}
                 </button>
               </>

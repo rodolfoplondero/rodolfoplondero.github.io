@@ -1,0 +1,9 @@
+dist
+dist-ssr
+public
+package-lock.json
+
+# Prose and hand-drawn SVGs, laid out by hand.
+*.md
+articles
+.planning

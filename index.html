@@ -23,17 +23,30 @@
         var asked = new URLSearchParams(location.search).get('lang')
         var target = !isHome ? null : asked === 'pt-BR' ? '/pt-br/' : asked === 'en' ? '/' : null
         // Remembered, so the English page does not send the visitor back.
-        if (target) try { localStorage.language = asked } catch (e) {}
+        if (target)
+          try {
+            localStorage.language = asked
+          } catch (e) {}
         if (!asked && path === '/' && stored.language === 'pt-BR') target = '/pt-br/'
         if (target && target !== path) location.replace(target + location.hash)
         if (stored.theme === 'light' || stored.theme === 'dark')
           document.documentElement.dataset.theme = stored.theme
         // Figures in the articles start hidden only if something can play them.
-        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        if (
+          'IntersectionObserver' in window &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
           document.documentElement.classList.add('motion')
       })()
     </script>
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+    <noscript
+      ><style>
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      </style></noscript
+    >
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

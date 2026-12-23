@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  LANGUAGE_STORAGE_KEY,
-  LanguageContext,
-  findLanguage,
-  languageFromPath,
-} from '../language'
+import { LANGUAGE_STORAGE_KEY, LanguageContext, findLanguage, languageFromPath } from '../language'
 
 export default function LanguageProvider({ initialLanguage, children }) {
   const [language, setLanguageState] = useState(initialLanguage)
