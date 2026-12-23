@@ -82,6 +82,13 @@ diga o momento, em segundos, com `--d`:
 Os movimentos contínuos param sozinhos. Sem JavaScript, na impressão ou para
 quem desativa animações, a figura aparece completa.
 
+## Calculadora de RPA
+
+`<!-- rpa-calculator -->`, sozinho em um parágrafo, vira a calculadora "vale a pena
+automatizar?". Os textos e os números de exemplo estão em `src/content/`, e a conta,
+em `src/article-calculator.js`. Sem JavaScript ela não aparece, então o texto em volta
+precisa fazer sentido sem ela.
+
 ## Rascunhos
 
 Com `draft: true`, o artigo aparece em `npm run dev` e fica fora

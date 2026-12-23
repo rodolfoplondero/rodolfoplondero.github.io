@@ -1676,6 +1676,103 @@ ol {
   cursor: default;
 }
 
+.rpa-calculator {
+  margin: 1.75rem 0 2rem;
+  padding: 1.5rem;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.prose .rpa-calculator p {
+  margin: 0;
+}
+
+.prose .rpa-calculator__intro {
+  color: var(--color-text-muted);
+}
+
+.rpa-calculator__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.rpa-calculator label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.rpa-calculator input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpa-calculator input:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 1px;
+}
+
+.rpa-calculator input[aria-invalid='true'] {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.rpa-calculator__verdict {
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-accent);
+}
+
+.rpa-calculator.is-invalid .rpa-calculator__verdict {
+  border-left-color: var(--color-text-muted);
+}
+
+.rpa-calculator [data-verdict] {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.rpa-calculator__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.5rem 0 0;
+}
+
+.rpa-calculator__results > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rpa-calculator dt {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.rpa-calculator dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
 /* Text of an article, as written in Markdown */
 .prose {
   font-size: 1.05rem;
