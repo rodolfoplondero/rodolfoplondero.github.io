@@ -76,7 +76,7 @@ describe('fill', () => {
 
 // The inline script in index.html, run against a fake browser.
 describe('language redirect', () => {
-  const script = template.match(/<script>([\s\S]*?)<\/script>/)[1]
+  const script = template.match(/<script>([\s\S]*?)<\/script>/i)[1]
 
   function visit(url, stored = {}) {
     const { pathname, search, hash } = new URL(url, SITE_URL)
