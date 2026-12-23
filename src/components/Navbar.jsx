@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react'
 import useTheme from '../hooks/useTheme'
-import useMounted from '../hooks/useMounted'
-import useClock from '../hooks/useClock'
 import useActiveSection from '../hooks/useActiveSection'
 import { profile } from '../data'
 import { LANGUAGES, useLanguage } from '../language'
-import { formatUptime } from '../uptime'
 import { scrollToSection } from '../scrollToSection'
+import Symbol from './Symbol'
 
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage()
   const links = t.sections
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const mounted = useMounted()
   const [theme, toggleTheme] = useTheme()
-  const clock = useClock(profile.timezone, language)
   const active = useActiveSection(links)
 
   useEffect(() => {
@@ -37,17 +33,14 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar__inner">
-        <span className="navbar__brand">
-          <a
-            href="#top"
-            className="navbar__brand-id"
-            data-hover={mounted ? formatUptime(profile.rpaSince) : ''}
-            onClick={(e) => handleNavClick(e, '#top')}
-          >
-            RL-01
-          </a>
-          <span className="navbar__brand-clock">{clock}</span>
-        </span>
+        <a
+          href="#top"
+          className="navbar__brand"
+          aria-label={profile.name}
+          onClick={(e) => handleNavClick(e, '#top')}
+        >
+          <Symbol className="navbar__symbol" />
+        </a>
 
         <nav className={`navbar__links ${open ? 'is-open' : ''}`}>
           {links.map((link) => (
@@ -95,13 +88,7 @@ export default function Navbar() {
           <span className="theme-switch__track">
             <span className="theme-switch__thumb" />
           </span>
-          <span className="theme-switch__label">{theme === 'dark' ? 'dark' : 'light'}</span>
         </button>
-
-        <span className="navbar__status" aria-hidden="true">
-          <span className="navbar__status-dot" />
-          online
-        </span>
 
         <button
           type="button"

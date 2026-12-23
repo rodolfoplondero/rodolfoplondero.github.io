@@ -10,9 +10,6 @@ export default function Articles() {
 
   return (
     <section id="artigos" className="section">
-      <Reveal as="p" className="queue-tag">
-        QUEUE: {sectionLabel('artigos').toUpperCase()}
-      </Reveal>
       <Reveal as="h2" className="section__title">
         {sectionLabel('artigos')}
       </Reveal>

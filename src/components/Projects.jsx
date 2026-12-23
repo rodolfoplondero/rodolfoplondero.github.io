@@ -14,9 +14,6 @@ export default function Projects() {
 
   return (
     <section id="projetos" className="section">
-      <Reveal as="p" className="queue-tag">
-        QUEUE: {sectionLabel('projetos').toUpperCase()}
-      </Reveal>
       <Reveal as="h2" className="section__title">
         {sectionLabel('projetos')}
       </Reveal>

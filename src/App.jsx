@@ -14,7 +14,6 @@ import { profile } from './data'
 export default function App() {
   return (
     <>
-      <div className="crt" aria-hidden="true" />
       <Navbar />
       <div className="process-flow-dock">
         <ProcessFlow name={profile.name} />

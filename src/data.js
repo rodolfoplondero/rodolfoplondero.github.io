@@ -2,14 +2,9 @@
 // src/content/en.js and src/content/pt-BR.js, which must keep the same shape.
 export const profile = {
   name: 'Rodolfo Londero',
-  initials: 'RL',
   email: 'rodolfopl@gmail.com',
   github: 'https://github.com/rodolfoplondero',
   linkedin: 'https://www.linkedin.com/in/rodolfolondero',
-  bootLine: '$ whoami → Senior RPA Engineer',
-  // Start of the RPA career; the "uptime" in the navbar is computed from it.
-  rpaSince: '2022-02-01',
-  timezone: 'America/Sao_Paulo',
 }
 
 // goatCounterCode must also be set in index.html's commented GoatCounter
