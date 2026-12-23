@@ -133,25 +133,24 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
     {
       title: 'Financial Automation at Scale',
       description:
-        'Portfolio of 200+ enterprise automations in production, covering finance, operations, HR and supply chain processes. Built with UiPath REFramework and API integrations to reduce the dependence on user interfaces and increase stability in critical environments.',
+        '200+ automations in production across finance, operations, HR and supply chain, using API integrations to depend less on user interfaces.',
       tags: ['UiPath', 'REFramework', 'SAP', '.NET'],
     },
     {
       title: 'Cross-Platform Automation',
       description:
-        'End-to-end automation initiatives integrating Salesforce, SAP, ServiceNow and Microsoft 365. Custom components in C#, VB.NET and Python, deployed to cloud and on-premises orchestrators with ongoing production support.',
+        'End-to-end automation across Salesforce, SAP, ServiceNow and Microsoft 365, with custom components and production support.',
       tags: ['UiPath', 'Salesforce', 'C#', 'Python'],
     },
     {
       title: 'Reusable Component Library',
       description:
-        'Reusable libraries and code review standards for an automation team, reducing rework and standardizing deliveries. CI/CD pipelines in Azure DevOps for versioning and controlled deployment.',
+        'Shared libraries, code review standards and CI/CD in Azure DevOps for an automation team.',
       tags: ['Azure DevOps', 'Git', 'UiPath', 'Governance'],
     },
     {
       title: 'Open With External Application',
-      description:
-        'VS Code extension for Windows that opens files in any installed application, chosen from a searchable list. Published on the Visual Studio Marketplace and Open VSX.',
+      description: 'VS Code extension for Windows that opens files in any installed application.',
       tags: ['TypeScript', 'VS Code', 'PowerShell'],
       repo: links.openWithExternal,
       demo: links.openWithExternalMarketplace,
@@ -160,14 +159,14 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
     {
       title: 'cleanr',
       description:
-        'CLI and desktop app that reclaims disk space from developer caches. It also audits NuGet packages against UiPath project.json files to find stale and unused ones.',
+        'Reclaims disk space from developer caches and finds unused UiPath NuGet packages.',
       tags: ['Rust', 'CLI', 'Windows'],
       repo: links.cleanr,
     },
     {
       title: 'images-organizer',
       description:
-        'Desktop app that suggests an order for hundreds of event photos using face recognition, pose and image similarity.',
+        'Suggests an order for hundreds of event photos using face recognition, pose and image similarity.',
       tags: ['Python', 'InsightFace', 'Windows'],
       repo: links.imagesOrganizer,
     },

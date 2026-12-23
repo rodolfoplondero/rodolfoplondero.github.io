@@ -130,25 +130,25 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
     {
       title: 'Automação Financeira em Escala',
       description:
-        'Portfólio de 200+ automações corporativas em produção, cobrindo processos de finanças, operações, RH e supply chain. Solução construída com UiPath REFramework e integrações via API para reduzir a dependência de interface e aumentar a estabilidade em ambientes críticos.',
+        'Mais de 200 automações em produção em finanças, operações, RH e supply chain, com integrações via API para depender menos de interface.',
       tags: ['UiPath', 'REFramework', 'SAP', '.NET'],
     },
     {
       title: 'Automações Cross-Plataforma',
       description:
-        'Iniciativas de automação ponta a ponta integrando Salesforce, SAP, ServiceNow e Microsoft 365. Componentes customizados em C#, VB.NET e Python, com deploy em orquestradores cloud e on-premises e suporte contínuo em produção.',
+        'Automação de ponta a ponta entre Salesforce, SAP, ServiceNow e Microsoft 365, com componentes customizados e suporte em produção.',
       tags: ['UiPath', 'Salesforce', 'C#', 'Python'],
     },
     {
       title: 'Biblioteca de Componentes Reutilizáveis',
       description:
-        'Criação de bibliotecas reutilizáveis e padrões de code review para um time de automação, reduzindo retrabalho e padronizando entregas. Pipelines de CI/CD via Azure DevOps para versionamento e deploy controlado.',
+        'Bibliotecas compartilhadas, padrões de code review e CI/CD no Azure DevOps para um time de automação.',
       tags: ['Azure DevOps', 'Git', 'UiPath', 'Governança'],
     },
     {
       title: 'Open With External Application',
       description:
-        'Extensão do VS Code para Windows que abre arquivos em qualquer aplicativo instalado, escolhido em uma lista com busca. Publicada no Visual Studio Marketplace e no Open VSX.',
+        'Extensão do VS Code para Windows que abre arquivos em qualquer aplicativo instalado.',
       tags: ['TypeScript', 'VS Code', 'PowerShell'],
       repo: links.openWithExternal,
       demo: links.openWithExternalMarketplace,
@@ -157,14 +157,14 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
     {
       title: 'cleanr',
       description:
-        'CLI e app desktop que libera espaço em disco ocupado por caches de desenvolvimento. Também audita pacotes NuGet em relação aos project.json do UiPath para achar os antigos e sem uso.',
+        'Libera espaço ocupado por caches de desenvolvimento e acha pacotes NuGet do UiPath sem uso.',
       tags: ['Rust', 'CLI', 'Windows'],
       repo: links.cleanr,
     },
     {
       title: 'images-organizer',
       description:
-        'App desktop que sugere uma ordem para centenas de fotos de um evento usando reconhecimento facial, pose e semelhança de imagem.',
+        'Sugere uma ordem para centenas de fotos de um evento usando reconhecimento facial, pose e semelhança de imagem.',
       tags: ['Python', 'InsightFace', 'Windows'],
       repo: links.imagesOrganizer,
     },
