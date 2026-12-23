@@ -1676,7 +1676,7 @@ ol {
   cursor: default;
 }
 
-.rpa-calculator {
+.article-tool {
   margin: 1.75rem 0 2rem;
   padding: 1.5rem;
   background: var(--color-bg-alt);
@@ -1686,11 +1686,11 @@ ol {
   line-height: 1.5;
 }
 
-.prose .rpa-calculator p {
+.prose .article-tool p {
   margin: 0;
 }
 
-.prose .rpa-calculator__intro {
+.prose .article-tool__intro {
   color: var(--color-text-muted);
 }
 
@@ -1730,16 +1730,16 @@ ol {
   border-width: 2px;
 }
 
-.rpa-calculator__verdict {
+.article-tool__verdict {
   padding-left: 1rem;
   border-left: 3px solid var(--color-accent);
 }
 
-.rpa-calculator.is-invalid .rpa-calculator__verdict {
+.article-tool.is-invalid .article-tool__verdict {
   border-left-color: var(--color-text-muted);
 }
 
-.rpa-calculator [data-verdict] {
+.article-tool [data-verdict] {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
@@ -1747,30 +1747,86 @@ ol {
   color: var(--color-ink);
 }
 
-.rpa-calculator__results {
+.article-tool__results {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 1rem 1.25rem;
   margin: 1.5rem 0 0;
 }
 
-.rpa-calculator__results > div {
+.article-tool__results > div {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.rpa-calculator dt {
+.article-tool dt {
   font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
-.rpa-calculator dd {
+.article-tool dd {
   margin: 0.25rem 0 0;
   font-size: 1.25rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--color-ink);
+}
+
+.exception-classifier fieldset {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.exception-classifier legend {
+  padding: 0;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.exception-classifier__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.exception-classifier label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.exception-classifier label:has(:checked) {
+  border-color: var(--color-link);
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+.exception-classifier label:has(:focus-visible) {
+  outline: 2px solid var(--color-link);
+  outline-offset: 1px;
+}
+
+.exception-classifier input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-link);
+}
+
+.exception-classifier input:focus-visible {
+  outline: none;
+}
+
+.exception-classifier .article-tool__verdict {
+  margin-top: 1.5rem;
 }
 
 /* Text of an article, as written in Markdown */

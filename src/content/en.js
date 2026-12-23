@@ -125,6 +125,56 @@ export default {
         text: 'Fill in every field with zero or more. The percentage goes up to 100.',
       },
     },
+    classifier: {
+      title: 'Classifier: business or system exception?',
+      intro:
+        'The answers below are for an invoice with no number. Change them to match your error.',
+      questions: {
+        retry: {
+          label: 'If the robot runs the same item again now, can it work?',
+          options: { no: 'No', yes: 'Yes', unsure: 'Not sure' },
+        },
+        others: {
+          label: 'Are the other items going through?',
+          options: { yes: 'Yes', no: 'No, they stop at the same error' },
+        },
+        saved: {
+          label: 'Could the robot have saved anything before it stopped?',
+          options: { no: 'No', yes: 'Yes, or not sure' },
+        },
+      },
+      results: { again: 'Should the robot retry?', owner: 'Who fixes it' },
+      outcomes: {
+        business: {
+          title: 'Business exception',
+          text: 'Throw a BusinessRuleException that says what to fix. The robot moves on to the next item.',
+          saved: 'Say what was already saved too, so nobody enters it twice.',
+          again: 'No',
+          owner: 'Whoever owns the data',
+        },
+        system: {
+          title: 'System exception',
+          text: 'Let the error go up. REFramework restarts the applications and tries again, up to the limit.',
+          saved: 'Before it retries, the robot has to check whether the item was already saved.',
+          again: 'Yes, up to the limit',
+          owner: 'Nobody, if the retry works',
+        },
+        unsure: {
+          title: 'System exception, for now',
+          text: 'A useless retry costs a few minutes. Giving up early leaves behind an item that could have worked. If the log keeps showing the same bad data, add a check and throw a BusinessRuleException.',
+          saved: 'Before it retries, the robot has to check whether the item was already saved.',
+          again: 'Yes, up to the limit',
+          owner: 'Whoever maintains the robot, if it keeps failing',
+        },
+        everyItem: {
+          title: 'System exception, and stop the robot',
+          text: 'The item is not the problem. Look for what they all share: password, access, screen or input file. A limit on errors in a row stops the robot for you.',
+          saved: 'Before you run it again, check whether the failed items were already saved.',
+          again: 'Only after the cause is fixed',
+          owner: 'Whoever maintains the robot or the system',
+        },
+      },
+    },
     contact: 'Contact',
   },
 

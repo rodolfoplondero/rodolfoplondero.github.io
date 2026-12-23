@@ -89,6 +89,12 @@ automatizar?". Os textos e os números de exemplo estão em `src/content/`, e a 
 em `src/article-calculator.js`. Sem JavaScript ela não aparece, então o texto em volta
 precisa fazer sentido sem ela.
 
+## Classificador de exceções
+
+`<!-- exception-classifier -->`, sozinho em um parágrafo, vira as três perguntas do
+artigo sobre exceções. As perguntas e as respostas estão em `src/content/`, e a regra,
+em `src/article-classifier.js`. Sem JavaScript ele também não aparece.
+
 ## Rascunhos
 
 Com `draft: true`, o artigo aparece em `npm run dev` e fica fora

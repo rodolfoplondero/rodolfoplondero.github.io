@@ -3,6 +3,7 @@ import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App.jsx'
 import ArticlePage from './components/ArticlePage.jsx'
 import ArticlesIndex from './components/ArticlesIndex.jsx'
+import ExceptionClassifier from './components/ExceptionClassifier.jsx'
 import LanguageProvider from './components/LanguageProvider.jsx'
 import RpaCalculator from './components/RpaCalculator.jsx'
 import { LANGUAGES } from './language'
@@ -15,11 +16,18 @@ const withLanguage = (code, page) => (
   <LanguageProvider initialLanguage={code}>{page}</LanguageProvider>
 )
 
-// A comment, so the Markdown preview on GitHub does not show it.
-const withCalculator = (article) => ({
+// Comments, so the Markdown preview on GitHub does not show them.
+const TOOLS = {
+  '<!-- rpa-calculator -->': RpaCalculator,
+  '<!-- exception-classifier -->': ExceptionClassifier,
+}
+
+const withTools = (article) => ({
   ...article,
-  html: article.html.replace('<!-- rpa-calculator -->', () =>
-    renderToStaticMarkup(withLanguage(article.language, <RpaCalculator />)),
+  html: Object.entries(TOOLS).reduce(
+    (html, [comment, Tool]) =>
+      html.replace(comment, () => renderToStaticMarkup(withLanguage(article.language, <Tool />))),
+    article.html,
   ),
 })
 
@@ -64,7 +72,7 @@ export function renderArticlePages(articles) {
         body: renderToStaticMarkup(
           withLanguage(
             article.language,
-            <ArticlePage article={withCalculator(article)} alternates={alternates} />,
+            <ArticlePage article={withTools(article)} alternates={alternates} />,
           ),
         ),
       }
