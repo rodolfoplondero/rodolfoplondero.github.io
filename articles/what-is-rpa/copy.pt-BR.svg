@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 322" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow-copy-pt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" style="fill: var(--color-text-muted, #64748b)" />
+    </marker>
+  </defs>
+  <g transform="translate(20 2)"><rect x="0" y="0" width="340" height="112" rx="6" stroke-width="2" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text, #1e293b)" /><path d="M0,24 H340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none; stroke: var(--color-text, #1e293b)" /><circle cx="11" cy="12" r="2.5" stroke-width="2" style="fill: var(--color-text-muted, #64748b)" /><circle cx="20" cy="12" r="2.5" stroke-width="2" style="fill: var(--color-text-muted, #64748b)" /><text x="32" y="17" font-size="13" text-anchor="start" font-weight="600" style="fill: var(--color-text, #1e293b)">Planilha</text></g>
+  <text x="40" y="48" font-size="13" text-anchor="start" style="fill: var(--color-text-muted, #64748b)">Cliente</text>
+  <text x="230" y="48" font-size="13" text-anchor="start" style="fill: var(--color-text-muted, #64748b)">Valor</text>
+  <rect class="a-step" x="28" y="56" width="324" height="24" rx="3" stroke-width="1" style="--d: 0.4s; fill: var(--color-accent-soft, #ebf1ff); stroke: var(--color-link, #0052ff)" />
+  <text x="40" y="73" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Ana Lima</text>
+  <text x="230" y="73" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">350,00</text>
+  <text x="40" y="101" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Bruno Reis</text>
+  <text x="230" y="101" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">120,00</text>
+  <g transform="translate(14 190)"><path d="M24,10 V4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none; stroke: var(--color-text, #1e293b)" /><circle cx="24" cy="3" r="3" stroke-width="2" style="fill: var(--color-accent, #0052ff)" /><rect x="6" y="10" width="36" height="30" rx="8" stroke-width="2" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text, #1e293b)" /><circle class="a-blink" cx="17" cy="22" r="3" stroke-width="2" style="--d: 1s; fill: var(--color-text, #1e293b)" /><circle class="a-blink" cx="31" cy="22" r="3" stroke-width="2" style="--d: 1s; fill: var(--color-text, #1e293b)" /><path d="M17,31 Q24,37 31,31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none; stroke: var(--color-text, #1e293b)" /><rect x="12" y="44" width="24" height="20" rx="5" stroke-width="2" style="fill: var(--color-bg-alt-2, #e2e8f0); stroke: var(--color-text, #1e293b)" /><path d="M12,50 L4,58 M36,50 L44,58 M18,64 V71 M30,64 V71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none; stroke: var(--color-text, #1e293b)" /></g>
+  <g transform="translate(88 144)"><rect x="0" y="0" width="272" height="176" rx="6" stroke-width="2" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text, #1e293b)" /><path d="M0,24 H272" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none; stroke: var(--color-text, #1e293b)" /><circle cx="11" cy="12" r="2.5" stroke-width="2" style="fill: var(--color-text-muted, #64748b)" /><circle cx="20" cy="12" r="2.5" stroke-width="2" style="fill: var(--color-text-muted, #64748b)" /><text x="32" y="17" font-size="13" text-anchor="start" font-weight="600" style="fill: var(--color-text, #1e293b)">Sistema</text></g>
+  <text x="104" y="202" font-size="13" text-anchor="start" style="fill: var(--color-text-muted, #64748b)">Cliente</text>
+  <rect x="176" y="184" width="168" height="28" rx="4" stroke-width="1" style="fill: var(--color-bg, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text x="104" y="244" font-size="13" text-anchor="start" style="fill: var(--color-text-muted, #64748b)">Valor</text>
+  <rect x="176" y="226" width="168" height="28" rx="4" stroke-width="1" style="fill: var(--color-bg, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text class="a-pop" x="186" y="203" font-size="14" text-anchor="start" font-weight="600" style="--d: 2.9s; fill: var(--color-text, #1e293b)">Ana Lima</text>
+  <text class="a-pop" x="186" y="245" font-size="14" text-anchor="start" font-weight="600" style="--d: 4.4s; fill: var(--color-text, #1e293b)">350,00</text>
+  <rect x="176" y="276" width="86" height="30" rx="4" stroke-width="1" style="fill: var(--color-accent, #0052ff)" />
+  <text x="219" y="296" font-size="14" text-anchor="middle" font-weight="600" style="fill: var(--color-on-accent, #ffffff)">Salvar</text>
+  <path class="a-draw" pathLength="1" d="M276,291 l5,5 l9,-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 5.6s; fill: none; stroke: var(--color-link, #0052ff)" />
+  <text class="a-step" x="298" y="296" font-size="14" text-anchor="start" font-weight="600" style="--d: 5.8s; fill: var(--color-text, #1e293b)">Salvo</text>
+  <g class="a-travel" opacity="0" style="--d: 0.8s; offset-path: path('M75,68 C75,130 150,130 178,198'); animation-iteration-count: 1"><circle cx="0" cy="0" r="6" stroke-width="2" style="fill: var(--color-link, #0052ff)" /></g>
+  <g class="a-travel" opacity="0" style="--d: 2s; offset-path: path('M250,68 C250,130 260,190 178,240'); animation-iteration-count: 1"><circle cx="0" cy="0" r="6" stroke-width="2" style="fill: var(--color-link, #0052ff)" /></g>
+</svg>
