@@ -42,8 +42,8 @@ para a prévia no GitHub: `style="fill: var(--color-text, #1e293b)"`. Um
 
 ### Ícones da UiPath
 
-Para robô, agente, gatilho, pessoa e e-mail, use os ícones oficiais
-do pacote `@uipath/apollo-ui-icons` (`npm pack @uipath/apollo-ui-icons`,
+Para robô, Studio, Orchestrator, agente, gatilho, pessoa e e-mail, use os ícones
+oficiais do pacote `@uipath/apollo-ui-icons` (`npm pack @uipath/apollo-ui-icons`,
 pasta `dist/static/svg`), licença MIT. Não redesenhe nem mude o traço ou as cores:
 
 ```
@@ -55,9 +55,8 @@ pasta `dist/static/svg`), licença MIT. Não redesenhe nem mude o traço ou as c
 - Os ícones usam `currentColor`, então só a cor do grupo segue o tema.
 - Copie para o SVG o comentário de licença que as outras figuras têm e, no fim do
   artigo, a linha de crédito. A licença está em `LICENSE-uipath-icons.txt`.
-- A MIT não cobre marca registrada: não use o logotipo da UiPath nem os ícones de
-  produto (Studio, Orchestrator), que ficam com desenho próprio, e não dê a
-  entender que ela apoia o artigo.
+- A MIT não cobre marca registrada: não use o logotipo da UiPath nem dê a entender
+  que ela apoia o artigo.
 
 ### Animações
 
