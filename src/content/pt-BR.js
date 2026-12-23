@@ -86,6 +86,45 @@ export default {
       thanks: 'Obrigado! Sua nota: {stars} de 5.',
       failed: 'Não foi possível enviar. Um bloqueador de anúncios pode ter impedido.',
     },
+    calculator: {
+      title: 'Calculadora: vale a pena automatizar?',
+      intro: 'Os números são um exemplo. Troque pelos do seu processo.',
+      currency: 'BRL',
+      fields: {
+        volume: { label: 'Itens por mês', example: 600 },
+        minutes: { label: 'Minutos por item, à mão', example: 5 },
+        exceptions: { label: 'Itens com exceção (%)', example: 10 },
+        hourlyCost: { label: 'Custo da hora de trabalho (R$)', example: 40 },
+        development: { label: 'Custo de desenvolvimento (R$)', example: 12000 },
+        maintenance: { label: 'Manutenção por mês (R$)', example: 500 },
+      },
+      results: {
+        hours: 'Horas economizadas por mês',
+        net: 'Economia por mês, já sem a manutenção',
+        payback: 'Prazo de retorno',
+      },
+      months: { one: '{count} mês', other: '{count} meses' },
+      noPayback: 'Não se paga',
+      verdicts: {
+        automate: { title: 'Automatizar', text: 'O investimento volta em {months}.' },
+        wait: {
+          title: 'Esperar',
+          text: 'O retorno leva {months}. Procure um processo mais frequente ou um jeito mais barato de automatizar este.',
+        },
+        never: {
+          title: 'Esperar',
+          text: 'Com esses números, a manutenção consome toda a economia.',
+        },
+        agent: {
+          title: 'Avaliar um agente',
+          text: 'Muitos itens ainda parariam em uma pessoa. Veja a causa: se a entrada é texto livre ou sem padrão, um agente pode interpretá-la antes do robô. Se falta dado, corrija a origem.',
+        },
+      },
+      invalid: {
+        title: 'Falta um número',
+        text: 'Preencha todos os campos com valores a partir de zero. O percentual vai até 100.',
+      },
+    },
     contact: 'Contato',
   },
 

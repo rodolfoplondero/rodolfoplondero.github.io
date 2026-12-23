@@ -89,6 +89,42 @@ export default {
       thanks: 'Thank you! Your rating: {stars} out of 5.',
       failed: 'The rating could not be sent. An ad blocker may have stopped it.',
     },
+    calculator: {
+      title: 'Calculator: is it worth automating?',
+      intro: 'The numbers are an example. Replace them with the ones from your process.',
+      currency: 'USD',
+      fields: {
+        volume: { label: 'Items per month', example: 600 },
+        minutes: { label: 'Minutes per item, by hand', example: 5 },
+        exceptions: { label: 'Items with exceptions (%)', example: 10 },
+        hourlyCost: { label: 'Hourly labor cost ($)', example: 30 },
+        development: { label: 'Development cost ($)', example: 9000 },
+        maintenance: { label: 'Maintenance per month ($)', example: 300 },
+      },
+      results: {
+        hours: 'Hours saved per month',
+        net: 'Savings per month, after maintenance',
+        payback: 'Payback time',
+      },
+      months: { one: '{count} month', other: '{count} months' },
+      noPayback: 'Never pays off',
+      verdicts: {
+        automate: { title: 'Automate', text: 'The investment is paid back in {months}.' },
+        wait: {
+          title: 'Wait',
+          text: 'Payback takes {months}. Look for a more frequent process, or a cheaper way to automate this one.',
+        },
+        never: { title: 'Wait', text: 'With these numbers, maintenance eats all the savings.' },
+        agent: {
+          title: 'Consider an agent',
+          text: 'Many items would still stop at a person. Look at the cause: if the input is free text or has no pattern, an agent can interpret it before the robot. If data is missing, fix the source.',
+        },
+      },
+      invalid: {
+        title: 'A number is missing',
+        text: 'Fill in every field with zero or more. The percentage goes up to 100.',
+      },
+    },
     contact: 'Contact',
   },
 

@@ -4,6 +4,7 @@ import App from './App.jsx'
 import ArticlePage from './components/ArticlePage.jsx'
 import ArticlesIndex from './components/ArticlesIndex.jsx'
 import LanguageProvider from './components/LanguageProvider.jsx'
+import RpaCalculator from './components/RpaCalculator.jsx'
 import { LANGUAGES } from './language'
 import { renderArticleHead, renderArticlesIndexHead } from './seo'
 
@@ -13,6 +14,14 @@ export { SITE_URL, renderHomeHead } from './seo'
 const withLanguage = (code, page) => (
   <LanguageProvider initialLanguage={code}>{page}</LanguageProvider>
 )
+
+// A comment, so the Markdown preview on GitHub does not show it.
+const withCalculator = (article) => ({
+  ...article,
+  html: article.html.replace('<!-- rpa-calculator -->', () =>
+    renderToStaticMarkup(withLanguage(article.language, <RpaCalculator />)),
+  ),
+})
 
 export function render(code) {
   return renderToString(withLanguage(code, <App />))
@@ -53,7 +62,10 @@ export function renderArticlePages(articles) {
         lastModified: article.updated ?? article.date,
         head: renderArticleHead(article, alternates),
         body: renderToStaticMarkup(
-          withLanguage(article.language, <ArticlePage article={article} alternates={alternates} />),
+          withLanguage(
+            article.language,
+            <ArticlePage article={withCalculator(article)} alternates={alternates} />,
+          ),
         ),
       }
     }),

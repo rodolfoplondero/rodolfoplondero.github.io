@@ -1,9 +1,10 @@
 import { readFile } from 'node:fs/promises'
 
 // Article pages are plain HTML: they keep the styles and swap the app for the
-// few lines that play the figures, and count the visits and ratings.
+// few lines that play the figures, count the visits and ratings, and run the
+// calculator.
 export async function toArticleTemplate(template, stylesheet = '') {
-  const files = ['src/article-motion.js', 'src/article-engagement.js']
+  const files = ['src/article-motion.js', 'src/article-engagement.js', 'src/article-calculator.js']
   const scripts = await Promise.all(files.map((file) => readFile(file, 'utf8')))
   return fill(template, /<script type="module"[^>]*><\/script>/, stylesheet).replace(
     '</body>',
