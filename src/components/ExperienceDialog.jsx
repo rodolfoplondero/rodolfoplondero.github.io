@@ -20,6 +20,13 @@ export default function ExperienceDialog({ item, onClose }) {
     }
   }, [])
 
+  // The dialog is removed only after its fade-out. Where the browser cannot
+  // animate the closing, there is nothing to wait for and it goes at once.
+  const handleClose = () => {
+    const animations = ref.current.getAnimations({ subtree: true })
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(onClose)
+  }
+
   // The dialog has no padding of its own, so a click that lands on the element
   // itself is always a click on the backdrop.
   const handleClick = (event) => {
@@ -31,7 +38,7 @@ export default function ExperienceDialog({ item, onClose }) {
       ref={ref}
       className="dialog"
       aria-labelledby="experience-dialog-title"
-      onClose={onClose}
+      onClose={handleClose}
       onClick={handleClick}
     >
       <div className="dialog__body">

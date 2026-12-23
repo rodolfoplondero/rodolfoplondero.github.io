@@ -83,7 +83,14 @@ export default function Resume() {
         </Reveal>
       </div>
 
-      {selected && <ExperienceDialog item={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <ExperienceDialog
+          key={selected.company}
+          item={selected}
+          // Another entry may have been opened while this one was fading out.
+          onClose={() => setSelected((current) => (current === selected ? null : current))}
+        />
+      )}
     </section>
   )
 }
