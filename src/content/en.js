@@ -20,11 +20,11 @@ export default {
   sections: [
     { id: 'sobre', href: '#sobre', label: 'About' },
     { id: 'skills', href: '#skills', label: 'Skills' },
-    { id: 'projetos', href: '#projetos', label: 'Projects' },
+    { id: 'curriculo', href: '#curriculo', label: 'Résumé' },
     // Shown only once there is a published article (src/language.js).
     { id: 'artigos', href: '#artigos', label: 'Articles' },
+    { id: 'projetos', href: '#projetos', label: 'Projects' },
     { id: 'analytics', href: '#analytics', label: 'Analytics' },
-    { id: 'curriculo', href: '#curriculo', label: 'Résumé' },
     { id: 'contato', href: '#contato', label: 'Contact' },
   ],
 

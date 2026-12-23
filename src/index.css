@@ -840,7 +840,8 @@ ol {
 /* Skills */
 .skills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* At most two columns, so the four groups never leave one alone in a row. */
+  grid-template-columns: repeat(auto-fit, minmax(max(220px, 50% - 0.75rem), 1fr));
   gap: 1.5rem;
 }
 

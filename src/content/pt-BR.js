@@ -18,10 +18,10 @@ export default {
   sections: [
     { id: 'sobre', href: '#sobre', label: 'Sobre' },
     { id: 'skills', href: '#skills', label: 'Skills' },
-    { id: 'projetos', href: '#projetos', label: 'Projetos' },
-    { id: 'artigos', href: '#artigos', label: 'Artigos' },
-    { id: 'analytics', href: '#analytics', label: 'Analytics' },
     { id: 'curriculo', href: '#curriculo', label: 'Currículo' },
+    { id: 'artigos', href: '#artigos', label: 'Artigos' },
+    { id: 'projetos', href: '#projetos', label: 'Projetos' },
+    { id: 'analytics', href: '#analytics', label: 'Analytics' },
     { id: 'contato', href: '#contato', label: 'Contato' },
   ],
 
