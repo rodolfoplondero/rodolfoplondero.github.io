@@ -15,7 +15,12 @@ export default function Hero() {
 
       <div className="hero__inner">
         <div className="hero__content">
-          <p className="overline">{t.role}</p>
+          {/* Keyed by the text, so it is typed again when the language changes. */}
+          <p className="overline">
+            <span key={t.role} className="typed" style={{ '--type-chars': t.role.length }}>
+              <span className="typed__text">{t.role}</span>
+            </span>
+          </p>
           <h1>{profile.name}</h1>
           <p className="hero__tagline">{t.tagline}</p>
 

@@ -22,8 +22,8 @@ export default function Skills() {
                 {group.category}
               </h3>
               <ul>
-                {group.items.map((item) => (
-                  <li key={item}>
+                {group.items.map((item, j) => (
+                  <li key={item} style={{ '--stagger': j }}>
                     {item}
                   </li>
                 ))}
