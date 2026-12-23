@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 246" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow-fit-en" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" style="fill: var(--color-text-muted, #64748b)" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="184" height="244" rx="6" stroke-width="1.5" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-link, #0052ff)" />
+  <text x="17" y="30" font-size="16" text-anchor="start" font-weight="600" style="fill: var(--color-text, #1e293b)">Good candidate</text>
+  <path class="a-draw" pathLength="1" d="M15,70 l5,5 l9,-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 0.5s; fill: none; stroke: var(--color-link, #0052ff)" />
+  <g class="a-step" style="--d: 0.3s;"><g transform="translate(0 0)"><text x="43" y="66" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Rules are</text><text x="43" y="84" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">well defined</text></g></g>
+  <path class="a-draw" pathLength="1" d="M15,118 l5,5 l9,-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 0.9s; fill: none; stroke: var(--color-link, #0052ff)" />
+  <g class="a-step" style="--d: 0.7s;"><g transform="translate(0 0)"><text x="43" y="114" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Data is digital</text><text x="43" y="132" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">and consistent</text></g></g>
+  <path class="a-draw" pathLength="1" d="M15,166 l5,5 l9,-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 1.3s; fill: none; stroke: var(--color-link, #0052ff)" />
+  <g class="a-step" style="--d: 1.1s;"><g transform="translate(0 0)"><text x="43" y="162" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Many</text><text x="43" y="180" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">repetitions</text></g></g>
+  <path class="a-draw" pathLength="1" d="M15,214 l5,5 l9,-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 1.7s; fill: none; stroke: var(--color-link, #0052ff)" />
+  <g class="a-step" style="--d: 1.5s;"><g transform="translate(0 0)"><text x="43" y="210" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Systems are</text><text x="43" y="228" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">stable</text></g></g>
+  <rect x="195" y="1" width="184" height="244" rx="6" stroke-width="1" style="fill: var(--color-bg-alt, #ffffff); stroke: var(--color-text-muted, #64748b)" />
+  <text x="211" y="30" font-size="16" text-anchor="start" font-weight="600" style="fill: var(--color-text, #1e293b)">Better to wait</text>
+  <path class="a-draw" pathLength="1" d="M211,65 l10,10 m0,-10 l-10,10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 2.3s; fill: none; stroke: var(--color-text-muted, #64748b)" />
+  <g class="a-step" style="--d: 2.1s;"><g transform="translate(0 0)"><text x="237" y="66" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Each case needs</text><text x="237" y="84" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">an opinion</text></g></g>
+  <path class="a-draw" pathLength="1" d="M211,113 l10,10 m0,-10 l-10,10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 2.7s; fill: none; stroke: var(--color-text-muted, #64748b)" />
+  <g class="a-step" style="--d: 2.5s;"><g transform="translate(0 0)"><text x="237" y="114" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Paper or text</text><text x="237" y="132" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">with no pattern</text></g></g>
+  <path class="a-draw" pathLength="1" d="M211,161 l10,10 m0,-10 l-10,10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 3.1s; fill: none; stroke: var(--color-text-muted, #64748b)" />
+  <g class="a-step" style="--d: 2.9s;"><g transform="translate(0 0)"><text x="237" y="162" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Happens once</text><text x="237" y="180" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">in a while</text></g></g>
+  <path class="a-draw" pathLength="1" d="M211,209 l10,10 m0,-10 l-10,10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="--d: 3.5s; fill: none; stroke: var(--color-text-muted, #64748b)" />
+  <g class="a-step" style="--d: 3.3s;"><g transform="translate(0 0)"><text x="237" y="210" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">Screens keep</text><text x="237" y="228" font-size="14" text-anchor="start" style="fill: var(--color-text, #1e293b)">changing</text></g></g>
+</svg>
