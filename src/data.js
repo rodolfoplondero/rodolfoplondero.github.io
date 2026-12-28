@@ -21,7 +21,7 @@ export const comments = {
   repo: 'rodolfoplondero/rodolfoplondero.github.io',
   repoId: 'MDEwOlJlcG9zaXRvcnkyMTE5MTcxNTk=',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDODKGZZ84DOnm3',
 }
 
 // Google Docs exports the current version of the document as a PDF, so editing
