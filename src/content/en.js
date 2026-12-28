@@ -89,6 +89,10 @@ export default {
       thanks: 'Thank you! Your rating: {stars} out of 5.',
       failed: 'The rating could not be sent. An ad blocker may have stopped it.',
     },
+    comments: {
+      title: 'Comments',
+      note: 'Sign in with a GitHub account to comment.',
+    },
     calculator: {
       title: 'Calculator: is it worth automating?',
       intro: 'The numbers are an example. Replace them with the ones from your process.',

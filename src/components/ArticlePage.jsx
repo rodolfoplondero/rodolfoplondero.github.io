@@ -1,5 +1,6 @@
 import { useLanguage } from '../language'
 import { formatDate } from '../formatDate'
+import ArticleComments from './ArticleComments'
 import ArticleRating from './ArticleRating'
 import ArticleShell from './ArticleShell'
 
@@ -26,7 +27,8 @@ export default function ArticlePage({ article, alternates }) {
             )}
             {article.isDraft && ` · ${labels.draft}`}
             {/* Filled by article-engagement.js. The read count is an event,
-                whose name in GoatCounter cannot start with "/". */}
+                whose name in GoatCounter cannot start with "/", and it shows only
+                in a browser that opened the site with ?reads=on. */}
             <span
               hidden
               data-count-path={article.path}
@@ -53,6 +55,7 @@ export default function ArticlePage({ article, alternates }) {
         <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
       </article>
       <ArticleRating path={article.path} />
+      <ArticleComments folder={article.folder} />
     </ArticleShell>
   )
 }

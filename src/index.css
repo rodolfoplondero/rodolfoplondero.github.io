@@ -1613,18 +1613,21 @@ ol {
   margin: 0 0 0.25rem;
 }
 
-.article-rating {
+.article-rating,
+.article-comments {
   margin-top: 4rem;
   padding-top: 2rem;
   border-top: 1px solid var(--color-border);
 }
 
-.article-rating h2 {
+.article-rating h2,
+.article-comments h2 {
   margin: 0;
   font-size: 1.5rem;
 }
 
-.article-rating p {
+.article-rating p,
+.article-comments p {
   margin: 0.5rem 0 0;
   color: var(--color-text-muted);
 }
@@ -1674,6 +1677,10 @@ ol {
 
 .is-rated .article-rating__stars button {
   cursor: default;
+}
+
+.article-comments .giscus {
+  margin-top: 1.5rem;
 }
 
 .article-tool {

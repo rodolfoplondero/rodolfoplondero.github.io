@@ -14,6 +14,16 @@ export const analytics = {
   goatCounterCode: 'rodolfolondero',
 }
 
+// Comments are GitHub Discussions, through giscus (https://giscus.app). They need
+// Discussions on in the repository and the giscus app installed on it. While
+// categoryId is empty, the articles have no comments.
+export const comments = {
+  repo: 'rodolfoplondero/rodolfoplondero.github.io',
+  repoId: 'MDEwOlJlcG9zaXRvcnkyMTE5MTcxNTk=',
+  category: 'Announcements',
+  categoryId: '',
+}
+
 // Google Docs exports the current version of the document as a PDF, so editing
 // the CV in Drive updates the download. Each document must be shared as
 // "anyone with the link can view", or visitors land on a sign-in page.

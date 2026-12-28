@@ -1,5 +1,5 @@
-// Inlined into the article pages, after article-motion.js. Shows the view and
-// read counts, reports a read, and runs the star rating. All of it goes through
+// Inlined into the article pages, after article-motion.js. Shows the view
+// count, and the read count to the site's owner, reports a read, and runs the star rating. All of it goes through
 // GoatCounter, and nothing happens while its code is not set in src/data.js.
 ;(function () {
   var READ_SECONDS = 30
@@ -21,16 +21,17 @@
     observer.observe(element)
   }
 
-  // Resolves to the formatted count, or null. GoatCounter answers 404 while a
-  // path has no visit.
+  // Resolves to the formatted count, or null when it could not be read.
+  // GoatCounter answers 404 while a path has no visit.
   function fetchCount(path) {
     var url = counter.dataset.goatcounter + 'er/' + encodeURIComponent(path) + '.json'
     return fetch(url)
       .then(function (response) {
+        if (response.status === 404) return { count: '0' }
         return response.ok ? response.json() : null
       })
       .then(function (data) {
-        return data && data.count !== '0' ? data.count : null
+        return data ? data.count : null
       })
       .catch(function () {
         return null
@@ -52,9 +53,26 @@
     return true
   }
 
+  // Reads are for the site's owner: ?reads=on shows them in this browser from
+  // then on, and ?reads=off hides them again. Not a secret, only out of sight:
+  // GoatCounter gives any count to whoever asks for it.
+  function ownerSeesReads() {
+    var asked = new URLSearchParams(location.search).get('reads')
+    try {
+      if (asked === 'on') localStorage.setItem('reads', 'on')
+      if (asked === 'off') localStorage.removeItem('reads')
+      return localStorage.getItem('reads') === 'on'
+    } catch {
+      return asked === 'on'
+    }
+  }
+
+  var showReads = ownerSeesReads()
   document.querySelectorAll('[data-count-path]').forEach(function (element) {
+    var isRead = 'readEvent' in element.dataset
+    if (isRead && !showReads) return
     fetchCount(element.dataset.countPath).then(function (count) {
-      if (!count) return
+      if (!count || (count === '0' && !isRead)) return
       element.textContent = ' · ' + label(element, count)
       element.hidden = false
     })
