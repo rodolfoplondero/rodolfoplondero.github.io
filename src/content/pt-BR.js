@@ -256,6 +256,13 @@ bibliotecas reutilizáveis e CI/CD via Azure DevOps, em ambientes ágeis (Scrum/
       tags: ['Python', 'InsightFace', 'Windows'],
       repo: links.imagesOrganizer,
     },
+    {
+      title: 'Harness x-ray',
+      description:
+        'Mapeia skills, plugins, servidores MCP e hooks de qualquer agente de código e mostra quanto cada um custa e o que limpar.',
+      tags: ['Python', 'JavaScript', 'Agent Skills'],
+      repo: links.harnessXray,
+    },
   ],
 
   experience: [

@@ -256,6 +256,13 @@ through Azure DevOps, in agile environments (Scrum/Kanban).`,
       tags: ['Python', 'InsightFace', 'Windows'],
       repo: links.imagesOrganizer,
     },
+    {
+      title: 'Harness x-ray',
+      description:
+        'Maps the skills, plugins, MCP servers and hooks of any coding agent, and shows what each one costs and what to clean up.',
+      tags: ['Python', 'JavaScript', 'Agent Skills'],
+      repo: links.harnessXray,
+    },
   ],
 
   // Entries marked `earlier` stay behind the "Show more" button.

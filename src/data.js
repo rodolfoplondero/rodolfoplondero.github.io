@@ -27,6 +27,7 @@ export const links = {
     'https://marketplace.visualstudio.com/items?itemName=rodolfoplondero.open-with-external',
   cleanr: 'https://github.com/rodolfoplondero/cleanr',
   imagesOrganizer: 'https://github.com/rodolfoplondero/images-organizer',
+  harnessXray: 'https://github.com/rodolfoplondero/harness-xray',
   uipathAiAssociate:
     'https://credentials.uipath.com/197c563d-d0d9-47fe-8386-464202a8cdc5#acc.90ukQXih',
 }
