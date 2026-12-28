@@ -1,0 +1,35 @@
+/* The RPL colors over the dark theme of giscus. Loaded inside its iframe, so it
+   repeats the values of src/index.css instead of using its variables. */
+@import url('https://giscus.app/themes/dark.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap');
+
+main {
+  --color-canvas-default: #0a192f;
+  --color-canvas-overlay: #0a192f;
+  --color-canvas-inset: #112240;
+  --color-canvas-subtle: #112240;
+  --color-fg-default: #cbd5e1;
+  --color-fg-muted: #94a3b8;
+  --color-fg-subtle: #94a3b8;
+  --color-border-default: #1e293b;
+  --color-border-muted: #1e293b;
+  --color-accent-fg: #4d8bff;
+  --color-accent-emphasis: #4d8bff;
+  --color-segmented-control-bg: #112240;
+  --color-segmented-control-button-bg: #0a192f;
+  --color-btn-text: #cbd5e1;
+  --color-btn-bg: #112240;
+  --color-btn-border: #1e293b;
+  --color-btn-hover-bg: #1e293b;
+  --color-btn-hover-border: #1e293b;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #0052ff;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #1f66ff;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: #1f66ff;
+  --color-btn-primary-disabled-text: #94a3b8;
+  --color-btn-primary-disabled-bg: #1e293b;
+  --color-btn-primary-disabled-border: transparent;
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+}

@@ -62,6 +62,7 @@ describe('article-engagement.js', async () => {
     storage = {},
     counts = {},
     withRating = false,
+    search = '',
   } = {}) {
     vi.useFakeTimers()
     const count = vi.fn()
@@ -80,11 +81,18 @@ describe('article-engagement.js', async () => {
       querySelectorAll: () => buttons,
       querySelector: (selector) => (selector.endsWith('average') ? average : status),
     }
+    const views = fakeElement({ countPath: '/a/', one: '{count} view', other: '{count} views' })
+    const reads = fakeElement({
+      countPath: 'read/a/',
+      readEvent: '',
+      one: '{count} read',
+      other: '{count} reads',
+    })
     const found = {
       'script[data-goatcounter]': fakeElement({
         goatcounter: 'https://demo.goatcounter.com/count',
       }),
-      '[data-read-event]': fakeElement({ countPath: 'read/a/' }),
+      '[data-read-event]': reads,
       '.prose': { lastElementChild: {} },
       ...(withRating && { '.article-rating': rating }),
     }
@@ -93,7 +101,7 @@ describe('article-engagement.js', async () => {
       visibilityState,
       documentElement: { lang: 'pt-BR' },
       querySelector: (selector) => found[selector] ?? null,
-      querySelectorAll: () => [],
+      querySelectorAll: () => [views, reads],
     }
     class IntersectionObserver {
       constructor(callback) {
@@ -104,25 +112,31 @@ describe('article-engagement.js', async () => {
     }
     const fetch = async (url) => {
       const path = decodeURIComponent(url.match(/counter\/(.*)\.json$/)[1])
-      return { ok: path in counts, json: async () => ({ count: counts[path] }) }
+      const ok = path in counts
+      return { ok, status: ok ? 200 : 404, json: async () => ({ count: counts[path] }) }
     }
     const localStorage = {
       getItem: (key) => storage[key] ?? null,
       setItem: (key, value) => (storage[key] = String(value)),
+      removeItem: (key) => delete storage[key],
     }
     const window = { IntersectionObserver, goatcounter: { count, filter: () => filter } }
-    new Function('window', 'document', 'IntersectionObserver', 'fetch', 'localStorage', source)(
-      window,
-      document,
-      IntersectionObserver,
-      fetch,
-      localStorage,
-    )
+    const names = [
+      'window',
+      'document',
+      'IntersectionObserver',
+      'fetch',
+      'localStorage',
+      'location',
+    ]
+    new Function(...names, source)(window, document, IntersectionObserver, fetch, localStorage, {
+      search,
+    })
     const reachEnd = async () => {
       observers.forEach((callback) => callback([{ isIntersecting: true }]))
       await vi.advanceTimersByTimeAsync(0)
     }
-    return { count, reachEnd, buttons, average, status, rating, storage }
+    return { count, views, reads, reachEnd, buttons, average, status, rating, storage }
   }
 
   afterEach(() => vi.useRealTimers())
@@ -134,6 +148,29 @@ describe('article-engagement.js', async () => {
     expect(count).not.toHaveBeenCalled()
     vi.advanceTimersByTime(60000)
     expect(count).toHaveBeenCalledExactlyOnceWith({ path: 'read/a/', title: 'A', event: true })
+  })
+
+  it('shows the views to everyone and the reads only after ?reads=on', async () => {
+    const counts = { '/a/': '5', 'read/a/': '2' }
+    const visitor = open({ counts })
+    await visitor.reachEnd()
+    expect(visitor.views.textContent).toBe(' · 5\u00a0views')
+    expect(visitor.reads.hidden).toBe(true)
+
+    const storage = {}
+    const owner = open({ counts, storage, search: '?reads=on' })
+    await owner.reachEnd()
+    expect(owner.reads.textContent).toBe(' · 2\u00a0reads')
+
+    const later = open({ storage })
+    await later.reachEnd()
+    expect(later.reads.textContent).toBe(' · 0\u00a0reads')
+    expect(later.views.hidden).toBe(true)
+
+    const off = open({ counts, storage, search: '?reads=off' })
+    await off.reachEnd()
+    expect(off.reads.hidden).toBe(true)
+    expect(storage).toEqual({})
   })
 
   it('does not count a page left open at the top or in a hidden tab', async () => {

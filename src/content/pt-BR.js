@@ -86,6 +86,10 @@ export default {
       thanks: 'Obrigado! Sua nota: {stars} de 5.',
       failed: 'Não foi possível enviar. Um bloqueador de anúncios pode ter impedido.',
     },
+    comments: {
+      title: 'Comentários',
+      note: 'Para comentar, entre com uma conta do GitHub.',
+    },
     calculator: {
       title: 'Calculadora: vale a pena automatizar?',
       intro: 'Os números são um exemplo. Troque pelos do seu processo.',

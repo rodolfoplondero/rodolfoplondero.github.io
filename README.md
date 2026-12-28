@@ -34,6 +34,13 @@ O CI roda as três e o build em cada PR, e o deploy só publica se elas passarem
 
 Ficam em `articles/`, em Markdown. Veja `articles/README.md`.
 
+O número de leituras não aparece para os visitantes. Para vê-lo, abra qualquer artigo
+com `?reads=on` no endereço; o navegador lembra até você abrir um com `?reads=off`.
+
+Os comentários usam o [giscus](https://giscus.app) e ficam nas Discussions deste
+repositório. A configuração é `comments` em `src/data.js`; com `categoryId` vazio, eles
+não aparecem.
+
 ## Personalizando o conteúdo
 
 O site abre em inglês e tem um seletor EN/PT na barra. Os textos ficam em

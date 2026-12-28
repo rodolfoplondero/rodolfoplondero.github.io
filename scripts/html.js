@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises'
 
 // Article pages are plain HTML: they keep the styles and swap the app for the
-// few lines that play the figures, count the visits and ratings, and run the
-// calculator and the exception classifier.
+// few lines that play the figures, count the visits and ratings, load the
+// comments, and run the calculator and the exception classifier.
 export async function toArticleTemplate(template, stylesheet = '') {
   const files = [
     'src/article-motion.js',
     'src/article-engagement.js',
+    'src/article-comments.js',
     'src/article-calculator.js',
     'src/article-classifier.js',
   ]
